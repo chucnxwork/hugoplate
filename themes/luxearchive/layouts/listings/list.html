@@ -48,7 +48,7 @@
         {{ T "filter_no_results" | default "No listings match your search and filter criteria." }}
       </div>
 
-      <div id="listings-grid" class="grid md:grid-cols-3 gap-6">
+      <div id="listings-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
         {{ range .Pages }}
           {{ partial "components/listing-card" . }}
         {{ end }}
