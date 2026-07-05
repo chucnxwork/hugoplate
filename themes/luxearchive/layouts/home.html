@@ -127,27 +127,6 @@
   {{ end }}
   <!-- /Features -->
 
-  <!-- Meet Our Agents -->
-  {{ $agents := first 4 (where site.RegularPages "Section" "agents") }}
-  {{ if gt (len $agents) 0 }}
-    <section class="section-sm bg-light dark:bg-darkmode-light">
-      <div class="container">
-        <div class="row justify-center mb-10">
-          <div class="md:col-10 lg:col-8 text-center">
-            <span class="uppercase tracking-[0.4em] font-semibold">Our experts</span>
-            <h2 class="mt-4">Work with brokers who know the market</h2>
-            <p class="mt-4 text-muted">Our team is ready to guide your next purchase, sale, or investment from start to finish.</p>
-          </div>
-        </div>
-        <div class="grid md:grid-cols-2 xl:grid-cols-4 gap-6">
-          {{ range $agents }}
-            {{ partial "components/agent-card" . }}
-          {{ end }}
-        </div>
-      </div>
-    </section>
-  {{ end }}
-
   <!-- Testimonials -->
   {{ with site.GetPage "sections/testimonial" }}
     {{ if .Params.enable }}
