@@ -1,15 +1,21 @@
 {{ define "main" }}
-  <section class="section-sm">
-    <div class="container">
-      <div class="row justify-center">
-        <div class="md:col-10 lg:col-8">
-          {{ if .Params.image }}
-            {{ partial "image" (dict "Src" .Params.image "Context" .Page "Alt" .Title "Class" "mx-auto rounded mb-6" ) }}
-          {{ end }}
-          <h2 class="h3 mb-6">{{ .Title }}</h2>
-          <div class="content">{{ .Content }}</div>
-        </div>
-      </div>
+  <section class="container about-hero">
+    <div class="about-hero__copy">
+      <span class="eyebrow">{{ T "about-us" | default "About us" }}</span>
+      <h1>{{ .Title }}</h1>
+      <div class="content">{{ .Content }}</div>
     </div>
+    {{ with .Params.image }}
+      {{ with resources.Get . }}
+        {{ $aboutImage := .Fill "1000x1200 Center webp q85" }}
+        <div class="about-hero__image">
+          <img
+            src="{{ $aboutImage.RelPermalink }}"
+            alt="{{ $.Title }}"
+            loading="eager" />
+          <span>{{ site.Title }}</span>
+        </div>
+      {{ end }}
+    {{ end }}
   </section>
 {{ end }}

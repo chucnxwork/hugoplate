@@ -1,80 +1,74 @@
 {{ define "main" }}
-  <!-- Hero Section -->
   {{ with .Params.banner }}
-    <section class="relative h-screen min-h-200 flex items-center justify-center pt-24 overflow-hidden -mt-24">
-      <div class="absolute inset-0 z-0">
-        {{ with resources.Get .image }}
-          {{ .Publish }}
-        {{ end }}
-        
-        <img class="w-full h-full object-cover brightness-[0.7]"
-          data-alt="A cinematic wide-angle photograph of a sprawling brutalist luxury villa at dusk. The architecture features clean concrete lines, floor-to-ceiling glass walls, and a glowing infinity pool that reflects the deep indigo twilight sky. Warm interior lighting spills out onto meticulously manicured desert landscaping. The overall mood is quiet, authoritative, and exceptionally high-end, utilizing a palette of cool greys and warm amber glows."
-          src="{{ .image }}" />
-        
-        <div class="absolute inset-0 bg-linear-to-b from-primary/40 to-primary/10"></div>
-      </div>
-      <div class="relative z-10 max-w-7xl w-full px-8 text-center text-on-primary">
-        <h1 class="font-display-lg text-display-lg mb-8 text-white">
-          {{ .title | markdownify }}
-        </h1>
-        <p class="font-body-lg text-body-lg max-w-2xl mx-auto mb-12 text-on-primary/90 text-white">
-          {{ .content | markdownify }}
-        </p>
-        <!-- Search Bar -->
-        <div class="max-w-4xl mx-auto bg-surface-container-lowest bg-white dark:bg-darkmode-body p-2 flex flex-col md:flex-row gap-2 shadow-2xl">
-          <div class="flex-1 flex items-center px-4 border-b md:border-b-0 md:border-r border-outline-variant/30 border-border dark:border-darkmode-border">
-            <i class="fa-solid fa-location-dot text-text-light px-2"></i>
-            <input id="search-input" autofocus class="w-full bg-transparent border-none focus:ring-0 font-body-md py-4"
-              placeholder="{{ T "search_listings_input_placeholder" | default "Search by title, city, state, type..." }}" type="text" />
-          </div>
-          <div class="flex-1 flex items-center px-4 border-b md:border-b-0 md:border-r border-outline-variant/30 border-border dark:border-darkmode-border">
-            <i class="fa-solid fa-dollar-sign text-text-light px-2"></i>
-            <select id="price-select" class="w-full bg-transparent dark:bg-darkmode-body border-none focus:ring-0 font-body-md py-4">
-              <option value="">{{ T "price-range" | default "Price Range" }}</option>
-              <option value="0-100000">{{ T "up-to-$100k" | default "Up to $100k" }}</option>
-              <option value="100000-300000">$100k–$300k</option>
-              <option value="300000-500000">$300k–$500k</option>
-              <option value="500000-999999999">$500k+</option>
-            </select>
-          </div>
-          <a
-            href="#"
-            id="search-button"
-            class="btn btn-primary px-10 py-4 uppercase tracking-widest">
-            {{ T "explore" | default "Explore" }}
-          </a>
+    <section class="home-hero">
+      {{ with resources.Get .image }}
+        {{ $heroImage := .Fit "2000x1300 webp q85" }}
+        <img
+          class="home-hero__image"
+          src="{{ $heroImage.RelPermalink }}"
+          alt="" />
+      {{ end }}
+      <div class="home-hero__shade"></div>
+      <div class="home-hero__content">
+        <span class="eyebrow eyebrow--light">{{ site.Title }}</span>
+        <h1>{{ .title | markdownify }}</h1>
+        <p>{{ .content | markdownify }}</p>
+        <div class="home-search">
+          <label class="sr-only" for="search-input"
+            >{{ T "search-listings" | default "Search listings" }}</label
+          >
+          <input
+            id="search-input"
+            type="search"
+            placeholder="{{ T "search_listings_input_placeholder" | default "Neighborhood, title, or street" }}" />
+          <label class="sr-only" for="price-select"
+            >{{ T "price-range" | default "Price range" }}</label
+          >
+          <select id="price-select">
+            <option value="">
+              {{ T "price-range" | default "Price range" }}
+            </option>
+            <option value="0-100000">$0–$100,000</option>
+            <option value="100000-300000">$100,000–$300,000</option>
+            <option value="300000-500000">$300,000–$500,000</option>
+            <option value="500000-999999999">$500,000+</option>
+          </select>
+          <button id="search-button" class="btn btn-primary" type="button">
+            {{ T "explore" | default "Browse listings" }}
+            <span aria-hidden="true">→</span>
+          </button>
         </div>
+        {{ with .button }}
+          {{ if .enable }}
+            <a class="home-hero__link" href="{{ .link | relLangURL }}"
+              >{{ .label }} <span aria-hidden="true">↗</span></a
+            >
+          {{ end }}
+        {{ end }}
       </div>
+      <span class="home-hero__caption"
+        >{{ T "the-collection" | default "A considered collection of homes" }}</span
+      >
     </section>
   {{ end }}
-  <!-- /Banner -->
 
-  <!-- Featured Listings -->
   {{ $featured := where (where site.RegularPages "Section" "listings") "Params.status" "for-sale" | first 3 }}
   {{ if gt (len $featured) 0 }}
-    <section class="section">
+    <section class="section collection-section">
       <div class="container">
-        <div class="flex justify-between items-end mb-8">
+        <div class="section-heading">
           <div>
-            <span class="text-secondary tracking-widest uppercase">{{ T "the-collection" | default "The Collection" }}</span>
-            <h2 class="font-headline-lg text-headline-lg mt-2">{{ T "featured-listings" | default "Featured Listings" }}</h2>
+            <span class="eyebrow"
+              >{{ T "the-collection" | default "The collection" }}</span
+            >
+            <h2>{{ T "featured-listings" | default "Featured residences" }}</h2>
           </div>
-          <a class="btn btn-primary mt-6" href="listings/">
-            {{ T "view_more" | default "View more" }}
-            <i class="fa fa-arrow-right pl-2"></i>
-          </a>
-          {{/*  <div class="flex gap-4">
-            <button
-              class="btn btn-outline-primary w-12 h-12 flex items-center justify-center">
-              <i class="fa-solid fa-chevron-left"></i>
-            </button>
-            <button
-              class="btn btn-outline-primary w-12 h-12 flex items-center justify-center">
-              <i class="fa-solid fa-chevron-right"></i>
-            </button>
-          </div>  */}}
+          <a class="text-link" href="{{ "listings/" | relLangURL }}"
+            >{{ T "view_more" | default "View all homes" }}
+            <span aria-hidden="true">→</span></a
+          >
         </div>
-        <div class="flex gap-6 overflow-x-auto scrollbar-none pb-8">
+        <div class="listing-grid listing-grid--featured">
           {{ range $featured }}
             {{ partial "components/listing-card" . }}
           {{ end }}
@@ -83,119 +77,83 @@
     </section>
   {{ end }}
 
-  <!-- Features -->
-  {{ range $i, $e:= .Params.features }}
-    <section class="section-sm {{ if (modBool $i 2) }}bg-gradient{{ end }}">
-      <div class="container">
-        <div class="row items-center justify-between">
-          <div
-            class="mb:md-0 {{ if not (modBool $i 2) }}
-              md:order-2
-            {{ end }} md:col-5 mb-6">
-            {{ partial "image" (dict "Src" .image "Alt" "feature image" "DisplayXL" "520x" "DisplayLG" "425x" "DisplayMD" "360x") }}
-          </div>
-          <div
-            class="{{ if not (modBool $i 2) }}
-              md:order-1
-            {{ end }} md:col-7 lg:col-6">
-            <h2 class="mb-4">
-              {{ .title | markdownify }}
-            </h2>
-            <p class="mb-8 text-lg">
-              {{ .content | markdownify }}
-            </p>
-            <ul>
-              {{ range .bulletpoints }}
-                <li class="relative mb-4 pl-6">
-                  <i class="fa fa-check absolute left-0 top-1.5"></i>
-                  {{ . | markdownify }}
-                </li>
+  {{ range $i, $feature := .Params.features }}
+    <section
+      class="feature-section {{ if (modBool $i 2) }}
+        feature-section--muted
+      {{ end }}">
+      <div
+        class="container feature-section__inner {{ if not (modBool $i 2) }}
+          feature-section__inner--reverse
+        {{ end }}">
+        <div class="feature-section__image">
+          {{ partial "image" (dict "Src" $feature.image "Alt" $feature.title "DisplayXL" "600x" "DisplayLG" "520x" "DisplayMD" "420x") }}
+        </div>
+        <div class="feature-section__copy">
+          <span class="eyebrow"
+            >{{ T "why-choose-us" | default "A more considered approach" }}</span
+          >
+          <h2>{{ $feature.title | markdownify }}</h2>
+          <p>{{ $feature.content | markdownify }}</p>
+          {{ with $feature.bulletpoints }}
+            <ul class="feature-list">
+              {{ range . }}
+                <li><span aria-hidden="true">—</span>{{ . | markdownify }}</li>
               {{ end }}
             </ul>
-            {{ with .button }}
-              {{ if .enable }}
-                <a class="btn btn-primary mt-6" href="{{ .link | absURL }}">
-                  {{ .label }}
-                  <i class="fa fa-arrow-right pl-2"></i>
-                </a>
-              {{ end }}
+          {{ end }}
+          {{ with $feature.button }}
+            {{ if .enable }}
+              <a class="text-link" href="{{ .link | relLangURL }}"
+                >{{ .label }} <span aria-hidden="true">→</span></a
+              >
             {{ end }}
-          </div>
+          {{ end }}
         </div>
       </div>
     </section>
   {{ end }}
-  <!-- /Features -->
 
-  <!-- Testimonials -->
   {{ with site.GetPage "sections/testimonial" }}
     {{ if .Params.enable }}
-      <section class="section">
+      <section class="section testimonial-section">
         <div class="container">
-          <div class="row">
-            <div class="md:col-10 lg:col-8 xl:col-6 mx-auto mb-12 text-center">
-              <h2 class="mb-4">
-                {{ .Title | markdownify }}
-              </h2>
-              <p>
-                {{ .Params.description | markdownify }}
-              </p>
-            </div>
-            <div class="col-12">
-              <div class="swiper testimonial-slider">
-                <div class="swiper-wrapper">
-                  {{ range .Params.testimonials }}
-                    <div class="swiper-slide">
-                      <div
-                        class="bg-light dark:bg-darkmode-light rounded-lg px-7 py-10">
-                        <div class="text-text-dark dark:text-white">
-                          <svg
-                            width="33"
-                            height="20"
-                            viewBox="0 0 33 20"
-                            fill="none"
-                            xmlns="http://www.w3.org/2000/svg">
-                            <path
-                              d="M1.28375 19.41L0.79375 18.64C1.21375 17.0067 1.75042 15.07 2.40375 12.83C3.05708 10.5433 3.75708 8.28 4.50375 6.04C5.29708 3.75333 6.06708 1.77 6.81375 0.0899959H15.3538C14.9338 2.09666 14.4904 4.26667 14.0238 6.6C13.5571 8.88666 13.1371 11.15 12.7638 13.39C12.4371 15.5833 12.1571 17.59 11.9238 19.41H1.28375ZM31.69 0.0899959L32.18 0.859998C31.76 2.54 31.2233 4.5 30.57 6.74C29.9167 8.98 29.2167 11.2433 28.47 13.53C27.7233 15.77 26.9533 17.73 26.16 19.41H17.69C18.0167 17.9167 18.3433 16.33 18.67 14.65C18.9967 12.9233 19.3 11.22 19.58 9.54C19.9067 7.81333 20.1867 6.15667 20.42 4.57C20.7 2.93666 20.91 1.44333 21.05 0.0899959H31.69Z"
-                              fill="currentColor" />
-                          </svg>
-                        </div>
-                        <blockquote class="mt-8">
-                          {{ .content | markdownify }}
-                        </blockquote>
-                        <div class="mt-11 flex items-center">
-                          <div class="text-text-dark dark:text-white">
-                            {{ partial "image" (dict "Src" .avatar "Size" "50x50" "Class" "rounded-full" "Alt" .name) }}
-                          </div>
-                          <div class="ml-4">
-                            <h3 class="h5 font-primary font-semibold">
-                              {{ .name }}
-                            </h3>
-                            <p class="text-text-dark dark:text-white">
-                              {{ .designation | markdownify }}
-                            </p>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  {{ end }}
+          <div class="section-heading section-heading--center">
+            <span class="eyebrow"
+              >{{ T "testimonials" | default "Client stories" }}</span
+            >
+            <h2>{{ .Title | markdownify }}</h2>
+            <p>{{ .Params.description | markdownify }}</p>
+          </div>
+          <div class="swiper testimonial-slider">
+            <div class="swiper-wrapper">
+              {{ range .Params.testimonials }}
+                <div class="swiper-slide">
+                  <blockquote class="testimonial-card">
+                    <span class="testimonial-card__mark" aria-hidden="true"
+                      >“</span
+                    >
+                    <p>{{ .content | markdownify }}</p>
+                    <footer>
+                      {{ partial "image" (dict "Src" .avatar "Size" "50x50" "Class" "testimonial-card__avatar" "Alt" .name) }}
+                      <span
+                        ><strong>{{ .name }}</strong
+                        ><small>{{ .designation | markdownify }}</small></span
+                      >
+                    </footer>
+                  </blockquote>
                 </div>
-                <div
-                  class="testimonial-slider-pagination mt-9 flex items-center justify-center text-center"></div>
-              </div>
+              {{ end }}
             </div>
+            <div class="testimonial-slider-pagination"></div>
           </div>
         </div>
       </section>
     {{ end }}
   {{ end }}
-  <!-- /Testimonials -->
 
-  <!-- Call to action -->
   {{ partial "call-to-action" . }}
-  <!-- /Call to action -->
 
-  <!-- search button handler -->
   <script>
     document.addEventListener("DOMContentLoaded", function () {
       var searchInput = document.getElementById("search-input");
@@ -203,27 +161,19 @@
       var searchButton = document.getElementById("search-button");
 
       function searchListings() {
-        var searchValue = encodeURIComponent(searchInput.value.trim());
-        var priceValue = encodeURIComponent(priceSelect.value);
-        var queryParams = [];
-
-        if (searchValue) {
-          queryParams.push("search=" + searchValue);
+        var queryParams = new URLSearchParams();
+        if (searchInput.value.trim()) {
+          queryParams.set("search", searchInput.value.trim());
         }
-        if (priceValue) {
-          queryParams.push("price=" + priceValue);
+        if (priceSelect.value) {
+          queryParams.set("price", priceSelect.value);
         }
-
-        var queryString = queryParams.length > 0 ? "?" + queryParams.join("&") : "";
-        window.location.href = "listings/" + queryString;
+        var query = queryParams.toString();
+        window.location.href = "{{ "listings/" | relLangURL }}" + (query ? "?" + query : "");
       }
 
-      searchButton.addEventListener("click", function (event) {
-        event.preventDefault();
-        searchListings();
-      });
-
-      searchInput.addEventListener("keypress", function (event) {
+      searchButton.addEventListener("click", searchListings);
+      searchInput.addEventListener("keydown", function (event) {
         if (event.key === "Enter") {
           event.preventDefault();
           searchListings();

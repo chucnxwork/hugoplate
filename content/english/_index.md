@@ -1,8 +1,8 @@
 ---
 # Banner
 banner:
-  title: "Find Your Perfect Home with Expert Brokerage"
-  content: "Premium real estate services for buyers, sellers, and investors — delivered with market knowledge, local expertise, and a personal touch."
+  title: "Architectural residences, thoughtfully represented."
+  content: "Local insight, considered guidance, and a personal approach to every move."
   image: "/images/backgrounds/pexels-house-1867187_1920.jpg"
   button:
     enable: true

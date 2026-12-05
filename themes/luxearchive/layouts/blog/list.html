@@ -1,29 +1,80 @@
 {{ define "main" }}
-  {{ partial "page-header" . }}
-
-
-  <section class="section">
-    <div class="container">
-      <div class="row gx-5">
-        <!-- blog posts -->
-        <div class="lg:col-8">
-          <div class="row">
-            {{ $paginator:= .Paginate .RegularPages }}
-            {{ range $paginator.Pages }}
-              <div class="md:col-6 mb-14">
-                {{ partial "components/blog-card" . }}
-              </div>
-            {{ end }}
-          </div>
-          {{ partial "components/pagination.html" . }}
-        </div>
-        <!-- sidebar -->
-        <div class="lg:col-4">
-          <!-- widget -->
-          {{ $widget:= site.Params.widgets.sidebar }}
-          {{ partialCached "widgets/widget-wrapper" ( dict "Widgets" $widget "Scope" . ) }}
-        </div>
+  <section class="page-intro container">
+    <span class="eyebrow"
+      >{{ T "journal" | default "Notes from the neighborhood" }}</span
+    >
+    <div class="page-intro__row">
+      <div>
+        <h1>{{ .Title | default "Market journal" }}</h1>
+        <p>
+          {{ .Description | default "A considered perspective on homes, architecture, and the places around them." }}
+        </p>
       </div>
     </div>
+    {{ with site.Taxonomies.categories }}
+      <nav
+        class="journal-categories"
+        aria-label="{{ T "categories" | default "Categories" }}">
+        <a
+          class="journal-categories__item is-active"
+          href="{{ "blog/" | relLangURL }}"
+          >{{ T "all" | default "All" }}</a
+        >
+        {{ range $name, $pages := . }}
+          <a
+            class="journal-categories__item"
+            href="{{ printf "categories/%s/" ($name | urlize) | relLangURL }}"
+            >{{ $name | humanize }}</a
+          >
+        {{ end }}
+      </nav>
+    {{ end }}
+  </section>
+
+  <section class="container journal-content">
+    {{ $paginator := .Paginate (.RegularPages.ByDate.Reverse) }}
+    {{ if gt (len $paginator.Pages) 0 }}
+      {{ $featured := index $paginator.Pages 0 }}
+      <article class="journal-feature">
+        <a class="journal-feature__image" href="{{ $featured.RelPermalink }}">
+          {{ with $featured.Params.image }}
+            {{ partial "image" (dict "Src" . "Context" $featured "Alt" $featured.Title "Class" "") }}
+          {{ end }}
+        </a>
+        <div class="journal-feature__copy">
+          <span class="eyebrow"
+            >{{ T "featured-story" | default "Featured story" }}</span
+          >
+          <p class="journal-meta">
+            {{ with $featured.Params.categories }}
+              {{ index . 0 | humanize }} <span>·</span>
+            {{ end }}
+            {{ time.Format ":date_long" $featured.PublishDate }}
+          </p>
+          <h2>
+            <a href="{{ $featured.RelPermalink }}">{{ $featured.Title }}</a>
+          </h2>
+          <p>
+            {{ $featured.Description | default ($featured.Summary | plainify | truncate 200) }}
+          </p>
+          <a class="text-link" href="{{ $featured.RelPermalink }}"
+            >{{ T "read_more" | default "Read the story" }}
+            <span aria-hidden="true">→</span></a
+          >
+        </div>
+      </article>
+      {{ if gt (len $paginator.Pages) 1 }}
+        <div class="journal-grid">
+          {{ range after 1 $paginator.Pages }}
+            {{ partial "components/blog-card" . }}
+          {{ end }}
+        </div>
+      {{ end }}
+      {{ partial "components/pagination.html" . }}
+    {{ else }}
+      <div class="empty-state">
+        <h2>{{ T "no-posts" | default "New stories are on the way." }}</h2>
+      </div>
+    {{ end }}
   </section>
 {{ end }}

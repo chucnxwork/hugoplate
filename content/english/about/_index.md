@@ -1,5 +1,5 @@
 ---
-title: "Hey, I am Thao!"
+title: "Thoughtful representation for every chapter of homeownership."
 meta_title: "About"
 description: "About ThaoGaeulHomes"
 image: "/images/about/headshot600x486.png"
@@ -15,14 +15,14 @@ For me, real estate is more than buying and selling; it’s a journey of deeply 
 
 ### Why choose us?
 
-* Multilingual: English – Vietnamese – Korean
-* Market expertise
-* Caring service with fast response
-* Experience in customer care, CRM, and negotiation
+- Multilingual: English – Vietnamese – Korean
+- Market expertise
+- Caring service with fast response
+- Experience in customer care, CRM, and negotiation
 
 ### Contact
 
-* 📱 Phone: 410-940-7756
-* 📧 Email: thaontbroker@gmail.com
-* 🏢 Office: 
-* 🔗 LinkedIn: [Thi Thao Nguyen](https://www.linkedin.com/in/thi-thao-nguyen-067a6b334/)
+- 📱 Phone: 410-940-7756
+- 📧 Email: thaontbroker@gmail.com
+- 🏢 Office:
+- 🔗 LinkedIn: [Thi Thao Nguyen](https://www.linkedin.com/in/thi-thao-nguyen-067a6b334/)

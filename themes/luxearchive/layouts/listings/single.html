@@ -1,81 +1,161 @@
 {{ define "main" }}
-  {{ partial "page-header" . }}
+  <div class="container property-detail">
+    <nav
+      class="breadcrumbs"
+      aria-label="{{ T "breadcrumb" | default "Breadcrumb" }}">
+      <a href="{{ site.Home.RelPermalink }}">{{ T "home" | default "Home" }}</a>
+      <span aria-hidden="true">/</span>
+      <a href="{{ "listings/" | relLangURL }}"
+        >{{ T "listings" | default "Listings" }}</a
+      >
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{{ .Title }}</span>
+    </nav>
 
-  <section class="section">
-    <div class="container">
-      <div class="row">
-        <div class="col-12 md:col-8">
-          <h1 class="text-3xl font-bold mb-2">{{ .Title }}</h1>
-          <div class="mb-4 text-xl text-primary">{{ with .Params.price }}{{ . | humanize }} {{ $.Params.currency | default "USD" }}{{ end }}</div>
-
-          {{ with .Params.images }}
-            <div class="mb-4">
-                <img src="{{ index . 0 }}" alt="{{ $.Title }}" class="w-full rounded" />
-              </div>
-          {{ end }}
-
-          <div class="mb-6">
-            {{ .Content }}
-          </div>
-
-          <div class="grid md:grid-cols-3 gap-4 mb-6">
-            <div><strong>Bedrooms:</strong> {{ .Params.bedrooms }}</div>
-            <div><strong>Bathrooms:</strong> {{ .Params.bathrooms }}</div>
-            <div><strong>Area:</strong> {{ .Params.area }} {{ .Params.area_unit }}</div>
-          </div>
-
-          <!-- map for listing -->
-          {{ $useOsm := site.Params.openstreet_map.enable }}
-          {{ $useGmap := site.Params.google_map.enable }}
-          {{ if or $useGmap $useOsm }}
-            {{ $map := site.Params.google_map }}
-            {{ if $useOsm }}
-              {{ $map = site.Params.openstreet_map }}
-            {{ end }}
-            <div id="map" class="map-container" style="height:300px;" data-latitude="{{ .Params.latitude }}" data-longitude="{{ .Params.longitude }}" data-marker="{{ $map.map_marker | relURL }}" data-marker-name="{{ .Title }}"></div>
-
-            {{ if $useGmap }}
-              {{ $gmap := resources.Get "plugins/maps/google-map.js" }}
-              <script defer src="{{ $gmap.RelPermalink }}"></script>
-              <script src="https://maps.googleapis.com/maps/api/js?key={{ site.Params.google_map.map_api_key }}&libraries=places"></script>
-            {{ end }}
-
-            {{ if $useOsm }}
-              <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-              {{ $osm := resources.Get "plugins/maps/osm-map.js" }}
-              <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-              <script defer src="{{ $osm.RelPermalink }}"></script>
-            {{ end }}
-          {{ end }}
-
-        </div>
-
-        <aside class="col-12 md:col-4">
-          <div class="card p-4">
-            <h3 class="font-semibold mb-2">Agent</h3>
-            {{ with .Params.agent }}
-              {{ $agent := site.GetPage (printf "/agents/%s.md" .) }}
-              {{ if not $agent }}
-                {{/* try by slug */}}
-                {{ $agent = site.GetPage (printf "/agents/%s/" .) }}
-              {{ end }}
-              {{ if $agent }}
-                <a href="{{ $agent.RelPermalink }}">{{ $agent.Params.name | default $agent.Title }}</a>
-              {{ else }}
-                <div>{{ . }}</div>
-              {{ end }}
-            {{ end }}
-
-            <div class="mt-4">
-              <a class="btn btn-primary" href="/contact">Contact Agent</a>
-            </div>
-          </div>
-
-          {{ $bookingAction := site.Params.booking_form_action | default site.Params.contact_form_action }}
-          {{ $hiddenFields := dict "_subject" (printf "Booking request for %s" .Title) "form_type" "booking" "listing_title" .Title "listing_url" .Permalink "listing_price" (printf "%s %s" .Params.price .Params.currency) "agent" .Params.agent }}
-          {{ partial "booking-form.html" (dict "Title" "Request a viewing" "Action" $bookingAction "ButtonText" "Request viewing" "HiddenFields" $hiddenFields) }}
-        </aside>
+    <header class="property-detail__heading">
+      <div>
+        <span class="eyebrow"
+          >{{ .Params.status | default "For sale" | humanize }}</span
+        >
+        <h1>{{ .Title }}</h1>
+        <p>
+          {{ .Params.address | default (printf "%s, %s" .Params.city .Params.state) }}
+        </p>
       </div>
+      <p class="property-detail__price">
+        {{ .Params.price | lang.FormatCurrency 0 (.Params.currency | default "USD") }}
+      </p>
+    </header>
+
+    {{ with .Params.images }}
+      <div class="property-gallery">
+        {{ range $index, $image := . }}
+          {{ if lt $index 3 }}
+            {{ with resources.Get $image }}
+              {{ $galleryImage := .Fill "1200x900 Center webp q85" }}
+              <img
+                class="{{ if eq $index 0 }}
+                  property-gallery__main
+                {{ else }}
+                  property-gallery__secondary
+                {{ end }}"
+                src="{{ $galleryImage.RelPermalink }}"
+                alt="{{ $.Title }}{{ if ne $index 0 }}
+                  — view
+                  {{ add $index 1 }}
+                {{ end }}"
+                loading="{{ if eq $index 0 }}
+                  eager
+                {{ else }}
+                  lazy
+                {{ end }}" />
+            {{ end }}
+          {{ end }}
+        {{ end }}
+      </div>
+    {{ end }}
+
+
+    <div class="property-detail__layout">
+      <div class="property-detail__body">
+        <section
+          class="spec-panel"
+          aria-label="{{ T "property-specifications" | default "Property specifications" }}">
+          <div>
+            <span>{{ T "bedrooms" | default "Bedrooms" }}</span
+            ><strong>{{ .Params.bedrooms }}</strong>
+          </div>
+          <div>
+            <span>{{ T "bathrooms" | default "Bathrooms" }}</span
+            ><strong>{{ .Params.bathrooms }}</strong>
+          </div>
+          <div>
+            <span>{{ T "area" | default "Interior" }}</span
+            ><strong
+              >{{ .Params.area }}
+              {{ .Params.area_unit | default "sq ft" }}</strong
+            >
+          </div>
+          <div>
+            <span>{{ T "property-type" | default "Property type" }}</span
+            ><strong>{{ .Params.property_type | humanize }}</strong>
+          </div>
+        </section>
+
+        <section class="property-description">
+          <span class="eyebrow"
+            >{{ T "property-overview" | default "The residence" }}</span
+          >
+          <h2>
+            {{ T "architectural-overview" | default "Property overview" }}
+          </h2>
+          <div class="content">{{ .Content }}</div>
+        </section>
+
+        {{ $useOsm := site.Params.openstreet_map.enable }}
+        {{ $useGmap := site.Params.google_map.enable }}
+        {{ if or $useGmap $useOsm }}
+          {{ $map := site.Params.google_map }}
+          {{ if $useOsm }}
+            {{ $map = site.Params.openstreet_map }}
+          {{ end }}
+          <section class="property-map">
+            <h2>{{ T "location" | default "Location" }}</h2>
+            <div
+              id="map"
+              class="map-container"
+              style="height: 360px;"
+              data-latitude="{{ .Params.latitude }}"
+              data-longitude="{{ .Params.longitude }}"
+              data-marker="{{ $map.map_marker | relURL }}"
+              data-marker-name="{{ .Title }}"></div>
+          </section>
+          {{ if $useGmap }}
+            {{ $gmap := resources.Get "plugins/maps/google-map.js" }}
+            <script defer src="{{ $gmap.RelPermalink }}"></script>
+            <script src="https://maps.googleapis.com/maps/api/js?key={{ site.Params.google_map.map_api_key }}&libraries=places"></script>
+          {{ end }}
+          {{ if $useOsm }}
+            <link
+              rel="stylesheet"
+              href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+            {{ $osm := resources.Get "plugins/maps/osm-map.js" }}
+            <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+            <script defer src="{{ $osm.RelPermalink }}"></script>
+          {{ end }}
+        {{ end }}
+      </div>
+
+      <aside class="inquiry-panel">
+        <span class="eyebrow"
+          >{{ T "private-viewing" | default "Private viewing" }}</span
+        >
+        <h2>
+          {{ T "request-a-viewing" | default "Request a private viewing" }}
+        </h2>
+        <p>
+          {{ T "viewing-intro" | default "Connect with our team to arrange a personal tour of this residence." }}
+        </p>
+        {{ with .Params.agent }}
+          {{ $agent := site.GetPage (printf "/agents/%s.md" .) }}
+          {{ if not $agent }}
+            {{ $agent = site.GetPage (printf "/agents/%s/" .) }}
+          {{ end }}
+          <div class="inquiry-panel__agent">
+            <span>{{ T "represented-by" | default "Represented by" }}</span>
+            {{ if $agent }}
+              <a href="{{ $agent.RelPermalink }}"
+                >{{ $agent.Params.name | default $agent.Title }}</a
+              >
+            {{ else }}
+              <strong>{{ . }}</strong>
+            {{ end }}
+          </div>
+        {{ end }}
+        {{ $bookingAction := site.Params.booking_form_action | default site.Params.contact_form_action }}
+        {{ $hiddenFields := dict "_subject" (printf "Booking request for %s" .Title) "form_type" "booking" "listing_title" .Title "listing_url" .Permalink "listing_price" (printf "%s %s" .Params.price .Params.currency) "agent" .Params.agent }}
+        {{ partial "booking-form.html" (dict "Title" "" "Action" $bookingAction "ButtonText" (T "request-viewing" | default "Request a viewing") "HiddenFields" $hiddenFields) }}
+      </aside>
     </div>
-  </section>
+  </div>
 {{ end }}

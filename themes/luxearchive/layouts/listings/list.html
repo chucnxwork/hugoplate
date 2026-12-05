@@ -1,54 +1,110 @@
 {{ define "main" }}
-  {{ partial "page-header" . }}
-  <section class="section">
-    <div class="container">
-      <div class="listing-filters card p-6 mb-8">
-        <div class="grid gap-4 lg:grid-cols-5">
-          <div>
-            <label for="listing-search" class="form-label">{{ T "search-listings" | default "Search listings" }}</label>
-            <input id="listing-search" type="search" class="w-full" placeholder="{{ T "search_listings_input_placeholder" | default "Search by title, city, state, type..." }}" />
-          </div>
-          <div>
-            <label for="listing-status" class="form-label">{{ T "status" | default "Status" }}</label>
-            <select id="listing-status" class="form-select w-full">
-              <option value="">{{ T "any-status" | default "Any status" }}</option>
-              <option value="for-sale">{{ T "for-sale" | default "For sale" }}</option>
-              <option value="for-rent">{{ T "for-rent" | default "For rent" }}</option>
-              <option value="sold">{{ T "sold" | default "Sold" }}</option>
-            </select>
-          </div>
-          <div>
-            <label for="listing-bedrooms" class="form-label">{{ T "bedrooms" | default "Bedrooms" }}</label>
-            <select id="listing-bedrooms" class="form-select w-full">
-              <option value="">{{ T "any" | default "Any" }}</option>
-              <option value="1">1+</option>
-              <option value="2">2+</option>
-              <option value="3">3+</option>
-              <option value="4">4+</option>
-              <option value="5">5+</option>
-            </select>
-          </div>
-          <div>
-            <label for="listing-price" class="form-label">{{ T "price-range" | default "Price range" }}</label>
-            <select id="listing-price" class="form-select w-full">
-              <option value="">{{ T "any" | default "Any" }}</option>
-              <option value="0-100000">{{ T "up-to-$100k" | default "Up to $100k" }}</option>
-              <option value="100000-300000">$100k–$300k</option>
-              <option value="300000-500000">$300k–$500k</option>
-              <option value="500000-999999999">$500k+</option>
-            </select>
-          </div>
-          <div class="flex items-end gap-3">
-            <button id="listing-reset" type="button" class="btn btn-outline-primary w-full">{{ T "reset" | default "Reset" }}</button>
-          </div>
-        </div>
+  <section class="page-intro container">
+    <span class="eyebrow"
+      >{{ T "the-collection" | default "The collection" }}</span
+    >
+    <div class="page-intro__row">
+      <div>
+        <h1>{{ .Title | default "Curated residential portfolio" }}</h1>
+        <p>
+          {{ .Description | default "Explore homes selected for their character, setting, and lasting value." }}
+        </p>
+      </div>
+      <span class="page-intro__count"
+        ><strong>{{ len .Pages }}</strong>
+        {{ T "properties" | default "properties" }}</span
+      >
+    </div>
+  </section>
+
+  <section class="container listings-layout">
+    <aside class="filter-panel" aria-labelledby="filter-heading">
+      <div class="filter-panel__heading">
+        <h2 id="filter-heading">
+          {{ T "filter-properties" | default "Filter properties" }}
+        </h2>
+        <button
+          id="listing-reset"
+          class="text-link text-link--small"
+          type="button">
+          {{ T "reset" | default "Reset all" }}
+        </button>
       </div>
 
-      <div id="listings-empty" class="hidden text-center text-muted py-12">
-        {{ T "filter_no_results" | default "No listings match your search and filter criteria." }}
+      <div class="filter-field">
+        <label for="listing-search"
+          >{{ T "search-listings" | default "Search title or neighborhood" }}</label
+        >
+        <input
+          id="listing-search"
+          type="search"
+          placeholder="{{ T "search-listings" | default "Search title or neighborhood" }}" />
       </div>
+      <div class="filter-field">
+        <label for="listing-status">{{ T "status" | default "Status" }}</label>
+        <select id="listing-status">
+          <option value="">
+            {{ T "any-status" | default "All statuses" }}
+          </option>
+          <option value="for-sale">
+            {{ T "for-sale" | default "For sale" }}
+          </option>
+          <option value="for-rent">
+            {{ T "for-rent" | default "For rent" }}
+          </option>
+          <option value="pending">{{ T "pending" | default "Pending" }}</option>
+          <option value="sold">{{ T "sold" | default "Sold" }}</option>
+        </select>
+      </div>
+      <div class="filter-field">
+        <label for="listing-bedrooms"
+          >{{ T "bedrooms" | default "Bedrooms" }}</label
+        >
+        <select id="listing-bedrooms">
+          <option value="">{{ T "any" | default "Any" }}</option>
+          <option value="1">1+</option>
+          <option value="2">2+</option>
+          <option value="3">3+</option>
+          <option value="4">4+</option>
+          <option value="5">5+</option>
+        </select>
+      </div>
+      <div class="filter-field">
+        <label for="listing-price"
+          >{{ T "price-range" | default "Price range" }}</label
+        >
+        <select id="listing-price">
+          <option value="">{{ T "any" | default "Any price" }}</option>
+          <option value="0-100000">$0–$100,000</option>
+          <option value="100000-300000">$100,000–$300,000</option>
+          <option value="300000-500000">$300,000–$500,000</option>
+          <option value="500000-999999999">$500,000+</option>
+        </select>
+      </div>
+      <p class="filter-panel__note">
+        {{ T "listing-filter-note" | default "A thoughtful place to begin your search." }}
+      </p>
+    </aside>
 
-      <div id="listings-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div class="listings-results">
+      <div class="listings-results__heading">
+        <p>
+          {{ T "showing" | default "Showing" }}
+          <strong>{{ len .Pages }}</strong>
+          {{ T "properties" | default "properties" }}
+        </p>
+        <span>{{ T "updated-regularly" | default "Updated regularly" }}</span>
+      </div>
+      <div id="listings-empty" class="empty-state hidden">
+        <h2>{{ T "filter_no_results" | default "No matching properties" }}</h2>
+        <p>
+          {{ T "try-adjusting-filters" | default "Try adjusting your filters to see more homes." }}
+        </p>
+        <button id="empty-reset" class="btn btn-outline-primary" type="button">
+          {{ T "reset" | default "Reset filters" }}
+        </button>
+      </div>
+      <div id="listings-grid" class="listing-grid">
         {{ range .Pages }}
           {{ partial "components/listing-card" . }}
         {{ end }}
@@ -58,4 +114,14 @@
 
   {{ $filterJS := resources.Get "js/listings-filter.js" }}
   <script defer src="{{ $filterJS.RelPermalink }}"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var emptyReset = document.getElementById("empty-reset");
+      if (emptyReset) {
+        emptyReset.addEventListener("click", function () {
+          document.getElementById("listing-reset").click();
+        });
+      }
+    });
+  </script>
 {{ end }}

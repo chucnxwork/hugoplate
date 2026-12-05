@@ -1,17 +1,17 @@
-<footer class="bg-light dark:bg-darkmode-light">
+<footer class="site-footer">
   <div class="container">
-    <div class="row items-center py-10">
-      <div class="lg:col-3 mb-8 text-center lg:mb-0 lg:text-left">
-        <!-- navbar brand/logo -->
+    <div class="site-footer__main">
+      <div class="site-footer__brand">
         <a
           class="navbar-brand inline-block"
           href="{{ site.Home.RelPermalink }}">
-          {{/* https://github.com/gethugothemes/hugo-modules/tree/master/images */}}
           {{ partial "logo" }}
         </a>
+        <p>Thoughtful guidance for the places we call home.</p>
       </div>
-      <div class="lg:col-6 mb-8 text-center lg:mb-0">
-        <ul>
+      <div class="site-footer__navigation">
+        <span class="eyebrow">Explore</span>
+        <ul class="site-footer__links">
           {{ range site.Menus.footer }}
             <li class="m-3 inline-block">
               <a
@@ -31,7 +31,7 @@
           {{ end }}
         </ul>
       </div>
-      <div class="lg:col-3 mb-8 text-center lg:mb-0 lg:mt-0 lg:text-right">
+      <div class="site-footer__social">
         <ul class="social-icons">
           {{ range hugo.Data.social.main }}
             <li>
@@ -48,12 +48,10 @@
       </div>
     </div>
   </div>
-  <div class="border-border dark:border-darkmode-border border-t py-7">
-    <div
-      class="text-text-light dark:text-darkmode-text-light container text-center">
-      <p>
-        {{ site.Params.copyright | markdownify }}
-      </p>
+  <div class="site-footer__bottom">
+    <div class="container">
+      <p>{{ site.Params.copyright | markdownify }}</p>
+      <span>{{ site.Title }}</span>
     </div>
   </div>
 </footer>

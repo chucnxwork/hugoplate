@@ -1,5 +1,7 @@
 <header
-  class="header {{ if site.Params.navbar_fixed }}sticky top-0{{ end }} z-30 backdrop-blur-xl bg-white/80 dark:bg-black/80 top-0">
+  class="header site-header {{ if site.Params.navbar_fixed }}
+    sticky top-0
+  {{ end }} z-30 top-0">
   <nav class="navbar container">
     <!-- logo -->
     <div class="order-0">
@@ -141,7 +143,9 @@
         <a
           href="{{ site.Params.navigation_button.link | relLangURL }}"
           class="btn btn-outline-primary btn-sm hidden lg:inline-block"
-          {{ if (hasPrefix site.Params.navigation_button.link `http`) }}target="_blank" rel="noopener"{{ end }}>
+          {{ if (hasPrefix site.Params.navigation_button.link `http`) }}
+            target="_blank" rel="noopener"
+          {{ end }}>
           {{ site.Params.navigation_button.label }}
         </a>
       {{ end }}
