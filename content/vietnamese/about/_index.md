@@ -2,7 +2,7 @@
 title: "Xin chào, Tôi là Thảo!"
 meta_title: "About"
 description: "Giới thiệu về ThaoGaeulHomes"
-image: "/images/about/headshot600x486.png"
+image: "/images/about/1e5686c2-5d7e-432e-9d51-0f2900f508f5.jfif"
 layout: "about"
 draft: false
 ---
@@ -23,6 +23,6 @@ Xin chào, tôi là Thảo - Associate Broker thành thạo tiếng Việt, Anh 
 ### Liên hệ
 
 * 📱 Điện thoại: 410-940-7756
-* 📧 Email: thaontbroker@gmail.com
-* 🏢 Văn phòng: 
+* 📧 Email: ntt3688@gmail.com
+* 🏢 Văn phòng: [550 S Wadsworth Blvd STE 520 Lakewood, CO 80226](https://maps.app.goo.gl/7xAWyKFvBeqxT2HG9)
 * 🔗 LinkedIn: [Thi Thao Nguyen](https://www.linkedin.com/in/thi-thao-nguyen-067a6b334/)

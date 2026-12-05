@@ -1,8 +1,8 @@
 ---
 enable: true
-title: "Ready to find your next home?"
-image: "/images/call-to-action.png"
-description: "Whether you’re buying, selling, or investing, our brokerage team delivers thoughtful guidance and results-driven support."
+title: "Let’s Talk About Your Next Move"
+image: "/images/landingpage/service-5.jpg"
+description: "Buying, selling, or investing in the Denver metro area? Tell me what you’re considering, and I’ll help you understand your options, what to budget for, and where to start."
 button:
   enable: true
   label: "Speak with an agent"
