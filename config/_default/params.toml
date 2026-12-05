@@ -113,15 +113,15 @@ sidebar = ["categories", "tags"]
 [google_map]
 enable = false
 map_api_key = ""
-map_latitude = "39.73920590883847"
-map_longitude = "-104.98887076186998"
+map_latitude = "39.70652744299557"
+map_longitude = "-105.0810091153795"
 map_marker = "images/maps/marker3.png"
 
 # OpenStreetMap (Leaflet) configuration
 [openstreet_map]
 enable = true
-map_latitude = "39.73920590883847"
-map_longitude = "-104.98887076186998"
+map_latitude = "39.70652744299557"
+map_longitude = "-105.0810091153795"
 map_marker = "images/maps/marker3.png"
 
 
