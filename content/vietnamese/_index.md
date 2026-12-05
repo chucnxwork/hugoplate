@@ -11,26 +11,26 @@ banner:
 
 # Features
 features:
-  - title: "Đại lý toàn diện"
+  - title: "Mua, Bán và Đầu tư Bất động sản tại Colorado"
     image: "/images/landingpage/service-1.jfif"
-    content: "Từ định giá tài sản đến bàn giao, chúng tôi hỗ trợ mọi bước trong hành trình giao dịch của bạn với sự rõ ràng và hiệu quả."
+    content: "Dù bạn đang tìm mua căn nhà đầu tiên, chuẩn bị bán nhà hay cân nhắc đầu tư bất động sản cho thuê, tôi sẽ đồng hành cùng bạn trong từng bước, giúp bạn hiểu rõ các lựa chọn, tối ưu ngân sách và tự tin đưa ra quyết định."
     bulletpoints:
-      - "Tiếp thị bất động sản trên các kênh hiệu quả"
-      - "Đại diện người mua với thương lượng chuyên nghiệp"
-      - "Phân tích thị trường và chiến lược định giá"
-      - "Hỗ trợ tài chính và hoàn tất thủ tục"
+      - "Mua nhà: Tìm kiếm và so sánh bất động sản phù hợp, phân tích chi phí và đàm phán các điều khoản có lợi cho bạn"
+      - "Bán nhà: Xác định mức giá phù hợp dựa trên dữ liệu thị trường địa phương và xây dựng chiến lược tiếp thị hiệu quả"
+      - "Đầu tư: Phân tích giá thuê dự kiến, chi phí vận hành, dòng tiền và tiềm năng sinh lời trước khi quyết định mua"
+      - "Hoàn tất giao dịch: Phối hợp với đơn vị cho vay, chuyên gia kiểm định nhà và công ty title để quá trình giao dịch diễn ra thuận lợi"
     button:
       enable: true
-      label: "Liên hệ với chúng tôi"
+      label: "Kết nối & Tư vấn bất động sản"
       link: "/vi/contact"
 
-  - title: "Nhà chọn lọc và cơ hội đầu tư"
+  - title: "Người đồng hành đáng tin cậy trong hành trình bất động sản của bạn"
     image: "/images/landingpage/service-2.jfif"
-    content: "Khám phá danh sách ưu tiên phù hợp với phong cách sống và mục tiêu tài chính của bạn."
+    content: "Tôi luôn dành thời gian lắng nghe và thấu hiểu những nhu cầu, mong muốn cũng như mục tiêu của bạn. Dù bạn đang mua, bán hay đầu tư bất động sản tại Denver và các khu vực lân cận, tôi sẽ giúp bạn cân nhắc các lựa chọn, hiểu rõ chi phí và đưa ra quyết định phù hợp nhất với mục tiêu tài chính của mình."
     bulletpoints:
-      - "Bất động sản hàng đầu tại các khu vực đáng chú ý"
-      - "Tìm kiếm theo tiêu chí cá nhân"
-      - "Truy cập danh sách ưu tiên và ngoài thị trường"
+      - "Minh bạch và rõ ràng: Giải thích cụ thể các khoản chi phí, điều khoản hợp đồng và thời hạn quan trọng"
+      - "Chủ động và tận tâm: Thường xuyên cập nhật tiến độ để bạn luôn nắm rõ tình trạng giao dịch và những bước tiếp theo"
+      - "Đồng hành xuyên suốt: Tận tâm hỗ trợ bạn trong quá trình đàm phán, kiểm định bất động sản cho đến khi hoàn tất giao dịch"
     button:
       enable: true
       label: "Xem danh sách"
