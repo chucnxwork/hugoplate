@@ -29,18 +29,6 @@ html {
   scroll-behavior: smooth;
 }
 
-body {
-  background: var(--color-body);
-  color: var(--color-text);
-  font-family: var(--font-primary);
-  font-size: 15px;
-  line-height: 1.65;
-}
-
-p {
-  line-height: 1.75;
-}
-
 a {
   transition:
     color 150ms ease-out,
@@ -48,25 +36,11 @@ a {
     border-color 150ms ease-out;
 }
 
-img {
-  display: block;
-}
-
 .container {
   width: min(100% - 64px, var(--page-width));
   max-width: var(--page-width);
   padding-right: 0;
   padding-left: 0;
-}
-
-.section {
-  padding-top: 88px;
-  padding-bottom: 88px;
-}
-
-.section-sm {
-  padding-top: 64px;
-  padding-bottom: 64px;
 }
 
 .eyebrow {
@@ -190,11 +164,6 @@ img {
 @media (max-width: 767px) {
   .container {
     width: min(100% - 32px, var(--page-width));
-  }
-
-  .section {
-    padding-top: 60px;
-    padding-bottom: 60px;
   }
 }
 
