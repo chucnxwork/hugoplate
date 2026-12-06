@@ -107,7 +107,7 @@
   {{ range $i, $feature := .Params.features }}
     <section
       class="feature-section py-18 {{ if (modBool $i 2) }}
-        feature-section--muted bg-(--surface-low)
+        feature-section--muted bg-light
       {{ end }}">
       <div
         class="container feature-section__inner grid grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)] items-center gap-18 max-lg:gap-10 max-md:grid-cols-1 max-md:gap-7 {{ if not (modBool $i 2) }}
@@ -150,7 +150,7 @@
   {{ with site.GetPage "sections/testimonial" }}
     {{ if .Params.enable }}
       <section
-        class="section testimonial-section bg-(--surface-low) py-22">
+        class="section testimonial-section bg-light py-22">
         <div class="container">
           <div
             class="section-heading section-heading--center mx-auto mb-9 block max-w-170 text-center [&_p]:mx-auto [&_p]:mt-3.5 [&_p]:text-text">

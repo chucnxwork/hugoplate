@@ -1,8 +1,8 @@
 <footer
-  class="site-footer mt-[88px] border-t border-[var(--line)] bg-[var(--surface-low)] max-md:mt-[60px]">
+  class="site-footer mt-22 border-t border-(--line) bg-light max-md:mt-15">
   <div class="container">
     <div
-      class="site-footer__main grid grid-cols-[minmax(240px,1.5fr)_1fr_auto] items-start gap-12 pt-[52px] pb-12 max-md:grid-cols-1 max-md:gap-[26px] max-md:pt-9 max-md:pb-8">
+      class="site-footer__main grid grid-cols-[minmax(240px,1.5fr)_1fr_auto] items-start gap-12 pt-13 pb-12 max-md:grid-cols-1 max-md:gap-6.5 max-md:pt-9 max-md:pb-8">
       <div class="site-footer__brand">
         <a
           class="navbar-brand inline-block"
@@ -10,7 +10,7 @@
           {{ partial "logo" }}
         </a>
         <p
-          class="mt-4 max-w-[280px] text-[13px] text-text dark:text-darkmode-text">
+          class="mt-4 max-w-70 text-[13px] text-text dark:text-darkmode-text">
           Thoughtful guidance for the places we call home.
         </p>
       </div>
@@ -30,7 +30,7 @@
                 {{ else }}
                   {{ .URL | relLangURL }}
                 {{ end }}"
-                class="text-xs text-text no-underline hover:text-[var(--accent)] dark:text-darkmode-text"
+                class="text-xs text-text no-underline hover:text-(--accent) dark:text-darkmode-text"
                 >{{ .Name }}</a
               >
             </li>
@@ -46,7 +46,7 @@
                 aria-label="{{ .name }}"
                 rel="nofollow noopener"
                 href="{{ .link | safeURL }}"
-                class="grid h-9 w-9 place-items-center rounded-full border border-[var(--line)] bg-transparent text-text-dark dark:text-darkmode-text-dark">
+                class="grid h-9 w-9 place-items-center rounded-full border border-(--line) bg-transparent text-text-dark dark:text-darkmode-text-dark">
                 <i class="{{ .icon }}"></i>
               </a>
             </li>
@@ -55,9 +55,9 @@
       </div>
     </div>
   </div>
-  <div class="site-footer__bottom border-t border-[var(--line)]">
+  <div class="site-footer__bottom border-t border-(--line)">
     <div
-      class="container flex justify-between gap-5 py-[18px] text-[11px] text-text-light max-md:items-start max-md:flex-col max-md:gap-1 dark:text-darkmode-text-light">
+      class="container flex justify-between gap-5 py-4.5 text-[11px] text-text-light max-md:items-start max-md:flex-col max-md:gap-1 dark:text-darkmode-text-light">
       <p>{{ site.Params.copyright | markdownify }}</p>
       <span>{{ site.Title }}</span>
     </div>

@@ -1,7 +1,6 @@
 /* Add your own custom styles here */
 
 :root {
-  --surface-low: #f3f4f1;
   --surface-card: #ffffff;
   --surface-high: #e8e8e5;
   --line: #c1c8c2;
@@ -18,7 +17,6 @@
   --color-text: #c1c8c2;
   --color-text-dark: #e2e3e0;
   --color-text-light: #c1c8c2;
-  --surface-low: #1a1c1a;
   --surface-card: #1e201e;
   --surface-high: #282a29;
   --line: #414844;

@@ -1,5 +1,5 @@
 <article
-  class="listing-card property-card min-w-0 overflow-hidden rounded-lg border border-[var(--line)] bg-[var(--surface-card)] transition-colors hover:border-primary dark:hover:border-darkmode-primary"
+  class="listing-card property-card min-w-0 overflow-hidden rounded-lg border border-(--line) bg-(--surface-card) transition-colors hover:border-primary dark:hover:border-darkmode-primary"
   data-title="{{ .Title | lower }}"
   data-city="{{ .Params.city | lower }}"
   data-state="{{ .Params.state | lower }}"
@@ -10,7 +10,7 @@
   data-property-type="{{ .Params.property_type | lower }}"
   data-summary="{{ .Summary | plainify | lower }}">
   <a
-    class="property-card__image relative block aspect-[3/2] overflow-hidden bg-[var(--surface-low)] [&_img]:h-full [&_img]:w-full [&_img]:object-cover [&_img]:transition-transform hover:[&_img]:scale-[1.025]"
+    class="property-card__image relative block aspect-3/2 overflow-hidden bg-light [&_img]:h-full [&_img]:w-full [&_img]:object-cover [&_img]:transition-transform hover:[&_img]:scale-[1.025]"
     href="{{ .RelPermalink }}"
     aria-label="{{ T "view-property" | default "View property" }}: {{ .Title }}">
     {{ with .Params.images }}
@@ -24,16 +24,16 @@
       {{ end }}
     {{ end }}
     <span
-      class="property-card__status absolute left-[14px] top-[14px] rounded bg-primary px-[9px] py-[5px] text-[9px] font-bold uppercase tracking-[0.08em] text-white dark:bg-darkmode-primary dark:text-[#0e3727]"
+      class="property-card__status absolute left-3.5 top-3.5 rounded bg-primary px-2.25 py-1.25 text-[9px] font-bold uppercase tracking-[0.08em] text-white dark:bg-darkmode-primary dark:text-[#0e3727]"
       >{{ .Params.status | default "For sale" | humanize }}</span
     >
     <span
-      class="property-card__arrow absolute bottom-[14px] right-[14px] grid h-[34px] w-[34px] place-items-center rounded-full bg-[var(--surface-card)] text-text-dark dark:text-darkmode-text-dark"
+      class="property-card__arrow absolute bottom-3.5 right-3.5 grid h-8.5 w-8.5 place-items-center rounded-full bg-(--surface-card) text-text-dark dark:text-darkmode-text-dark"
       aria-hidden="true"
       >↗</span
     >
   </a>
-  <div class="property-card__content p-[18px]">
+  <div class="property-card__content p-4.5">
     <div
       class="property-card__title-row flex items-start justify-between gap-3">
       <div>
@@ -59,7 +59,7 @@
       </p>
     </div>
     <div
-      class="property-card__specs mt-4 flex flex-wrap gap-x-4 gap-y-2 border-t border-[var(--line)] pt-[14px] font-mono text-[10px]">
+      class="property-card__specs mt-4 flex flex-wrap gap-x-4 gap-y-2 border-t border-(--line) pt-3.5 font-mono text-[10px]">
       <span>{{ .Params.bedrooms }} {{ T "beds" | default "bed" }}</span>
       <span>{{ .Params.bathrooms }} {{ T "baths" | default "bath" }}</span>
       <span>{{ .Params.area }} {{ .Params.area_unit | default "sq ft" }}</span>

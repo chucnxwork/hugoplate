@@ -41,7 +41,7 @@
       <article
         class="journal-feature grid grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] overflow-hidden rounded-lg border border-(--line) bg-(--surface-card) max-md:grid-cols-1">
         <a
-          class="journal-feature__image block min-h-95 bg-(--surface-low) max-md:min-h-62.5 max-md:max-h-82.5 [&_img]:h-full [&_img]:min-h-95 [&_img]:w-full [&_img]:object-cover max-md:[&_img]:min-h-62.5 max-md:[&_img]:max-h-82.5"
+          class="journal-feature__image block min-h-95 bg-light max-md:min-h-62.5 max-md:max-h-82.5 [&_img]:h-full [&_img]:min-h-95 [&_img]:w-full [&_img]:object-cover max-md:[&_img]:min-h-62.5 max-md:[&_img]:max-h-82.5"
           href="{{ $featured.RelPermalink }}">
           {{ with $featured.Params.image }}
             {{ partial "image" (dict "Src" . "Context" $featured "Alt" $featured.Title "Class" "") }}
