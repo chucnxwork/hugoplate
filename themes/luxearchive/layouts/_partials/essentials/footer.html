@@ -1,19 +1,24 @@
-<footer class="site-footer">
+<footer
+  class="site-footer mt-[88px] border-t border-[var(--line)] bg-[var(--surface-low)] max-md:mt-[60px]">
   <div class="container">
-    <div class="site-footer__main">
+    <div
+      class="site-footer__main grid grid-cols-[minmax(240px,1.5fr)_1fr_auto] items-start gap-12 pt-[52px] pb-12 max-md:grid-cols-1 max-md:gap-[26px] max-md:pt-9 max-md:pb-8">
       <div class="site-footer__brand">
         <a
           class="navbar-brand inline-block"
           href="{{ site.Home.RelPermalink }}">
           {{ partial "logo" }}
         </a>
-        <p>Thoughtful guidance for the places we call home.</p>
+        <p
+          class="mt-4 max-w-[280px] text-[13px] text-text dark:text-darkmode-text">
+          Thoughtful guidance for the places we call home.
+        </p>
       </div>
       <div class="site-footer__navigation">
-        <span class="eyebrow">Explore</span>
-        <ul class="site-footer__links">
+        <span class="eyebrow mb-3">Explore</span>
+        <ul class="site-footer__links flex flex-wrap gap-x-5 gap-y-2">
           {{ range site.Menus.footer }}
-            <li class="m-3 inline-block">
+            <li class="m-0">
               <a
                 {{ if findRE `^http` .URL }}
                   target="_blank" rel="noopener"
@@ -25,6 +30,7 @@
                 {{ else }}
                   {{ .URL | relLangURL }}
                 {{ end }}"
+                class="text-xs text-text no-underline hover:text-[var(--accent)] dark:text-darkmode-text"
                 >{{ .Name }}</a
               >
             </li>
@@ -32,14 +38,15 @@
         </ul>
       </div>
       <div class="site-footer__social">
-        <ul class="social-icons">
+        <ul class="social-icons flex gap-2">
           {{ range hugo.Data.social.main }}
             <li>
               <a
                 target="_blank"
                 aria-label="{{ .name }}"
                 rel="nofollow noopener"
-                href="{{ .link | safeURL }}">
+                href="{{ .link | safeURL }}"
+                class="grid h-9 w-9 place-items-center rounded-full border border-[var(--line)] bg-transparent text-text-dark dark:text-darkmode-text-dark">
                 <i class="{{ .icon }}"></i>
               </a>
             </li>
@@ -48,8 +55,9 @@
       </div>
     </div>
   </div>
-  <div class="site-footer__bottom">
-    <div class="container">
+  <div class="site-footer__bottom border-t border-[var(--line)]">
+    <div
+      class="container flex justify-between gap-5 py-[18px] text-[11px] text-text-light max-md:items-start max-md:flex-col max-md:gap-1 dark:text-darkmode-text-light">
       <p>{{ site.Params.copyright | markdownify }}</p>
       <span>{{ site.Title }}</span>
     </div>

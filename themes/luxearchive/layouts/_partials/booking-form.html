@@ -1,4 +1,4 @@
-<div class="card p-4 mt-6 booking-form">
+<div class="card mt-0 border-0 bg-transparent p-0 shadow-none booking-form">
   {{ with .Title }}<h3 class="font-semibold mb-4">{{ . }}</h3>{{ end }}
   <form action="{{ .Action }}" method="POST">
     {{ with .HiddenFields }}
@@ -9,7 +9,9 @@
 
 
     <div class="mb-4">
-      <label for="bf-name" class="form-label">
+      <label
+        for="bf-name"
+        class="mb-1.5 block text-[11px] font-semibold text-text-dark dark:text-darkmode-text-dark">
         {{ T "full-name" | default "Full Name" }}
         <span class="text-red-500">*</span>
       </label>
@@ -17,7 +19,9 @@
     </div>
 
     <div class="mb-4">
-      <label for="bf-email" class="form-label">
+      <label
+        for="bf-email"
+        class="mb-1.5 block text-[11px] font-semibold text-text-dark dark:text-darkmode-text-dark">
         {{ T "email" | default "Email" }}
         <span class="text-red-500">*</span>
       </label>
@@ -30,13 +34,21 @@
     </div>
 
     <div class="mb-4">
-      <label for="bf-phone" class="form-label">Phone</label>
+      <label
+        for="bf-phone"
+        class="mb-1.5 block text-[11px] font-semibold text-text-dark dark:text-darkmode-text-dark"
+        >Phone</label
+      >
       <input id="bf-phone" name="phone" class="form-input" type="tel" />
     </div>
 
     <div class="mb-4 grid md:grid-cols-2 gap-4">
       <div>
-        <label for="bf-date" class="form-label">Preferred Date</label>
+        <label
+          for="bf-date"
+          class="mb-1.5 block text-[11px] font-semibold text-text-dark dark:text-darkmode-text-dark"
+          >Preferred Date</label
+        >
         <input
           id="bf-date"
           name="preferred_date"
@@ -44,7 +56,11 @@
           type="date" />
       </div>
       <div>
-        <label for="bf-time" class="form-label">Preferred Time</label>
+        <label
+          for="bf-time"
+          class="mb-1.5 block text-[11px] font-semibold text-text-dark dark:text-darkmode-text-dark"
+          >Preferred Time</label
+        >
         <input
           id="bf-time"
           name="preferred_time"
@@ -54,7 +70,9 @@
     </div>
 
     <div class="mb-4">
-      <label for="bf-message" class="form-label">
+      <label
+        for="bf-message"
+        class="mb-1.5 block text-[11px] font-semibold text-text-dark dark:text-darkmode-text-dark">
         {{ T "message" | default "Message" }}
       </label>
       <textarea
@@ -65,7 +83,7 @@
         placeholder="Tell us more about your visit request..."></textarea>
     </div>
 
-    <button type="submit" class="btn btn-primary">
+    <button type="submit" class="btn btn-primary w-full">
       {{ .ButtonText | default "Request Viewing" }}
     </button>
   </form>

@@ -1,5 +1,5 @@
 <article
-  class="listing-card property-card"
+  class="listing-card property-card min-w-0 overflow-hidden rounded-lg border border-[var(--line)] bg-[var(--surface-card)] transition-colors hover:border-primary dark:hover:border-darkmode-primary"
   data-title="{{ .Title | lower }}"
   data-city="{{ .Params.city | lower }}"
   data-state="{{ .Params.state | lower }}"
@@ -10,7 +10,7 @@
   data-property-type="{{ .Params.property_type | lower }}"
   data-summary="{{ .Summary | plainify | lower }}">
   <a
-    class="property-card__image"
+    class="property-card__image relative block aspect-[3/2] overflow-hidden bg-[var(--surface-low)] [&_img]:h-full [&_img]:w-full [&_img]:object-cover [&_img]:transition-transform hover:[&_img]:scale-[1.025]"
     href="{{ .RelPermalink }}"
     aria-label="{{ T "view-property" | default "View property" }}: {{ .Title }}">
     {{ with .Params.images }}
@@ -23,16 +23,29 @@
           loading="lazy" />
       {{ end }}
     {{ end }}
-    <span class="property-card__status"
+    <span
+      class="property-card__status absolute left-[14px] top-[14px] rounded bg-primary px-[9px] py-[5px] text-[9px] font-bold uppercase tracking-[0.08em] text-white dark:bg-darkmode-primary dark:text-[#0e3727]"
       >{{ .Params.status | default "For sale" | humanize }}</span
     >
-    <span class="property-card__arrow" aria-hidden="true">↗</span>
+    <span
+      class="property-card__arrow absolute bottom-[14px] right-[14px] grid h-[34px] w-[34px] place-items-center rounded-full bg-[var(--surface-card)] text-text-dark dark:text-darkmode-text-dark"
+      aria-hidden="true"
+      >↗</span
+    >
   </a>
-  <div class="property-card__content">
-    <div class="property-card__title-row">
+  <div class="property-card__content p-[18px]">
+    <div
+      class="property-card__title-row flex items-start justify-between gap-3">
       <div>
-        <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
-        <p class="property-card__location">
+        <h2 class="m-0 text-xl">
+          <a
+            class="text-text-dark no-underline dark:text-darkmode-text-dark"
+            href="{{ .RelPermalink }}"
+            >{{ .Title }}</a
+          >
+        </h2>
+        <p
+          class="property-card__location mt-1.5 text-[11px] text-text-light dark:text-darkmode-text-light">
           {{ with .Params.address }}
             {{ . }}
           {{ else }}
@@ -40,11 +53,13 @@
           {{ end }}
         </p>
       </div>
-      <p class="property-card__price">
+      <p
+        class="property-card__price mt-px whitespace-nowrap font-mono text-sm font-semibold text-primary dark:text-darkmode-primary">
         {{ .Params.price | lang.FormatCurrency 0 (.Params.currency | default "USD") }}
       </p>
     </div>
-    <div class="property-card__specs">
+    <div
+      class="property-card__specs mt-4 flex flex-wrap gap-x-4 gap-y-2 border-t border-[var(--line)] pt-[14px] font-mono text-[10px]">
       <span>{{ .Params.bedrooms }} {{ T "beds" | default "bed" }}</span>
       <span>{{ .Params.bathrooms }} {{ T "baths" | default "bath" }}</span>
       <span>{{ .Params.area }} {{ .Params.area_unit | default "sq ft" }}</span>

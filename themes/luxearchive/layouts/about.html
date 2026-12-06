@@ -1,19 +1,30 @@
 {{ define "main" }}
-  <section class="container about-hero">
+  <section
+    class="container about-hero grid grid-cols-[minmax(0,0.9fr)_minmax(340px,1.1fr)] items-center gap-[72px] pt-16 max-md:grid-cols-1 max-md:gap-7 max-md:pt-[42px]">
     <div class="about-hero__copy">
       <span class="eyebrow">{{ T "about-us" | default "About us" }}</span>
-      <h1>{{ .Title }}</h1>
-      <div class="content">{{ .Content }}</div>
+      <h1
+        class="my-3 mb-6 text-[clamp(2.7rem,5vw,4.25rem)] max-md:text-[2.8rem]">
+        {{ .Title }}
+      </h1>
+      <div
+        class="content max-w-[580px] text-text dark:text-darkmode-text [&_h3]:mt-7 [&_h3]:text-[22px] [&_ul]:pl-5">
+        {{ .Content }}
+      </div>
     </div>
     {{ with .Params.image }}
       {{ with resources.Get . }}
         {{ $aboutImage := .Fill "1000x1200 Center webp q85" }}
-        <div class="about-hero__image">
+        <div class="about-hero__image relative max-md:row-start-1">
           <img
             src="{{ $aboutImage.RelPermalink }}"
+            class="max-h-[720px] w-full rounded-lg object-cover max-md:max-h-[470px]"
             alt="{{ $.Title }}"
             loading="eager" />
-          <span>{{ site.Title }}</span>
+          <span
+            class="absolute bottom-4 right-4 rounded bg-body px-3 py-2 text-[10px] text-text-dark dark:bg-darkmode-body dark:text-darkmode-text-dark"
+            >{{ site.Title }}</span
+          >
         </div>
       {{ end }}
     {{ end }}

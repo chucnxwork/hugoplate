@@ -1,7 +1,7 @@
 {{ define "main" }}
-  <div class="container property-detail">
+  <div class="container property-detail pt-6 max-md:pt-[18px]">
     <nav
-      class="breadcrumbs"
+      class="breadcrumbs flex flex-wrap items-center gap-2.5 text-[11px] text-text-light dark:text-darkmode-text-light [&_a]:text-text [&_a]:no-underline dark:[&_a]:text-darkmode-text"
       aria-label="{{ T "breadcrumb" | default "Breadcrumb" }}">
       <a href="{{ site.Home.RelPermalink }}">{{ T "home" | default "Home" }}</a>
       <span aria-hidden="true">/</span>
@@ -12,32 +12,37 @@
       <span aria-current="page">{{ .Title }}</span>
     </nav>
 
-    <header class="property-detail__heading">
+    <header
+      class="property-detail__heading flex items-end justify-between gap-6 border-b border-[var(--line)] py-[30px] pb-6 max-md:flex-col max-md:items-start max-md:gap-2.5">
       <div>
         <span class="eyebrow"
           >{{ .Params.status | default "For sale" | humanize }}</span
         >
-        <h1>{{ .Title }}</h1>
-        <p>
+        <h1 class="my-2 text-[clamp(2rem,4.5vw,3.25rem)] max-md:text-[2.4rem]">
+          {{ .Title }}
+        </h1>
+        <p class="m-0 text-xs text-text-light dark:text-darkmode-text-light">
           {{ .Params.address | default (printf "%s, %s" .Params.city .Params.state) }}
         </p>
       </div>
-      <p class="property-detail__price">
+      <p
+        class="property-detail__price m-0 whitespace-nowrap font-mono !text-xl font-semibold !text-primary dark:!text-darkmode-primary">
         {{ .Params.price | lang.FormatCurrency 0 (.Params.currency | default "USD") }}
       </p>
     </header>
 
     {{ with .Params.images }}
-      <div class="property-gallery">
+      <div
+        class="property-gallery my-6 mb-9 grid h-[clamp(320px,48vw,590px)] grid-cols-[1.65fr_1fr] grid-rows-2 gap-3 overflow-hidden rounded-lg max-md:my-[18px] max-md:mb-6 max-md:h-[420px] max-md:grid-cols-[1fr_0.62fr] max-md:gap-1.5 [&_img]:h-full [&_img]:w-full [&_img]:object-cover">
         {{ range $index, $image := . }}
           {{ if lt $index 3 }}
             {{ with resources.Get $image }}
               {{ $galleryImage := .Fill "1200x900 Center webp q85" }}
               <img
                 class="{{ if eq $index 0 }}
-                  property-gallery__main
+                  property-gallery__main row-span-full
                 {{ else }}
-                  property-gallery__secondary
+                  property-gallery__secondary min-h-0
                 {{ end }}"
                 src="{{ $galleryImage.RelPermalink }}"
                 alt="{{ $.Title }}{{ if ne $index 0 }}
@@ -56,10 +61,11 @@
     {{ end }}
 
 
-    <div class="property-detail__layout">
-      <div class="property-detail__body">
+    <div
+      class="property-detail__layout grid grid-cols-[minmax(0,1fr)_360px] items-start gap-[52px] max-lg:grid-cols-[minmax(0,1fr)_320px] max-lg:gap-7 max-md:grid-cols-1">
+      <div class="property-detail__body min-w-0">
         <section
-          class="spec-panel"
+          class="spec-panel grid grid-cols-4 gap-3 border-y border-[var(--line)] py-[22px] max-md:grid-cols-2 max-md:gap-[18px] [&_div]:flex [&_div]:flex-col [&_div]:gap-[5px] [&_span]:text-[10px] [&_span]:text-text-light dark:[&_span]:text-darkmode-text-light [&_strong]:font-mono [&_strong]:text-[13px] [&_strong]:font-medium [&_strong]:text-text-dark dark:[&_strong]:text-darkmode-text-dark"
           aria-label="{{ T "property-specifications" | default "Property specifications" }}">
           <div>
             <span>{{ T "bedrooms" | default "Bedrooms" }}</span
@@ -82,7 +88,8 @@
           </div>
         </section>
 
-        <section class="property-description">
+        <section
+          class="property-description max-w-[760px] py-9 max-md:py-7 [&_h2]:my-2 [&_h2]:mb-[18px] [&_.content]:text-text dark:[&_.content]:text-darkmode-text [&_.content_ul]:pl-5">
           <span class="eyebrow"
             >{{ T "property-overview" | default "The residence" }}</span
           >
@@ -99,8 +106,10 @@
           {{ if $useOsm }}
             {{ $map = site.Params.openstreet_map }}
           {{ end }}
-          <section class="property-map">
-            <h2>{{ T "location" | default "Location" }}</h2>
+          <section class="property-map mt-3">
+            <h2 class="my-2 mb-[18px]">
+              {{ T "location" | default "Location" }}
+            </h2>
             <div
               id="map"
               class="map-container"
@@ -126,14 +135,15 @@
         {{ end }}
       </div>
 
-      <aside class="inquiry-panel">
+      <aside
+        class="inquiry-panel sticky top-[100px] rounded-lg border border-[var(--line)] bg-[var(--surface-low)] p-6 max-md:static">
         <span class="eyebrow"
           >{{ T "private-viewing" | default "Private viewing" }}</span
         >
-        <h2>
+        <h2 class="my-2.5 text-2xl">
           {{ T "request-a-viewing" | default "Request a private viewing" }}
         </h2>
-        <p>
+        <p class="mb-5 text-xs text-text dark:text-darkmode-text">
           {{ T "viewing-intro" | default "Connect with our team to arrange a personal tour of this residence." }}
         </p>
         {{ with .Params.agent }}
@@ -141,7 +151,8 @@
           {{ if not $agent }}
             {{ $agent = site.GetPage (printf "/agents/%s/" .) }}
           {{ end }}
-          <div class="inquiry-panel__agent">
+          <div
+            class="inquiry-panel__agent my-5 flex flex-col gap-[3px] border-y border-[var(--line)] py-[14px] [&_span]:text-[10px] [&_span]:uppercase [&_span]:text-text-light dark:[&_span]:text-darkmode-text-light [&_a]:text-[13px] [&_a]:text-text-dark [&_a]:no-underline [&_strong]:text-[13px] [&_strong]:text-text-dark [&_strong]:no-underline dark:[&_a]:text-darkmode-text-dark dark:[&_strong]:text-darkmode-text-dark">
             <span>{{ T "represented-by" | default "Represented by" }}</span>
             {{ if $agent }}
               <a href="{{ $agent.RelPermalink }}"
