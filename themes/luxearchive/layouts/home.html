@@ -1,44 +1,44 @@
 {{ define "main" }}
   {{ with .Params.banner }}
     <section
-      class="home-hero relative flex min-h-[min(720px,78vh)] items-center overflow-hidden bg-[#17241d] text-white max-md:min-h-[660px]">
+      class="home-hero relative flex min-h-[min(720px,78vh)] items-center overflow-hidden bg-[#17241d] text-white max-md:min-h-165">
       {{ with resources.Get .image }}
         {{ $heroImage := .Fit "2000x1300 webp q85" }}
         <img
-          class="home-hero__image absolute inset-0 h-full w-full object-cover [object-position:center_54%]"
+          class="home-hero__image absolute inset-0 h-full w-full object-cover object-[center_54%]"
           src="{{ $heroImage.RelPermalink }}"
           alt="" />
       {{ end }}
       <div class="home-hero__shade absolute inset-0 h-full w-full"></div>
       <div
-        class="home-hero__content relative z-[1] mx-auto w-[min(100%_-_64px,var(--page-width))] py-[100px] max-md:w-[min(100%_-_32px,var(--page-width))] max-md:py-[72px]">
+        class="home-hero__content relative z-1 mx-auto w-[min(100%-64px,var(--page-width))] py-25 max-md:w-[min(100%-32px,var(--page-width))] max-md:py-18">
         <span
           class="eyebrow eyebrow--light inline-block text-[11px] font-bold uppercase tracking-[0.12em] text-[#ffdbd0]"
           >{{ site.Title }}</span
         >
         <h1
-          class="my-[18px] mb-4 max-w-[760px] text-[clamp(3rem,6.5vw,5.2rem)] leading-[1.02] text-white max-md:text-[clamp(2.7rem,12vw,4rem)]">
+          class="my-4.5 mb-4 max-w-190 text-[clamp(3rem,6.5vw,5.2rem)] leading-[1.02] text-white max-md:text-[clamp(2.7rem,12vw,4rem)]">
           {{ .title | markdownify }}
         </h1>
-        <p class="mb-[30px] max-w-[600px] text-[15px] text-white/[84%]">
+        <p class="mb-7.5 max-w-150 text-[15px] text-white/84">
           {{ .content | markdownify }}
         </p>
         <div
-          class="home-search grid w-full max-w-[850px] grid-cols-[minmax(220px,1fr)_minmax(170px,0.55fr)_auto] gap-2 rounded-lg border border-white/65 bg-[var(--surface-card)] p-2 max-md:grid-cols-1 max-md:gap-1">
+          class="home-search grid w-full max-w-212.5 grid-cols-[minmax(220px,1fr)_minmax(170px,0.55fr)_auto] gap-2 rounded-lg border border-white/65 bg-(--surface-card) p-2 max-md:grid-cols-1 max-md:gap-1">
           <label class="sr-only" for="search-input"
             >{{ T "search-listings" | default "Search listings" }}</label
           >
           <input
             id="search-input"
             type="search"
-            class="min-h-12 w-full min-w-0 rounded border-0 bg-transparent px-[14px] py-2.5 text-[13px] text-[#1a1c1a] outline-none focus:shadow-[inset_0_0_0_1px_var(--color-primary)] max-md:border-b max-md:border-[var(--line)] dark:text-darkmode-text-dark dark:placeholder:text-darkmode-text dark:scheme-dark"
+            class="min-h-12 w-full min-w-0 rounded border-0 bg-transparent px-3.5 py-2.5 text-[13px] text-[#1a1c1a] outline-none focus:shadow-[inset_0_0_0_1px_var(--color-primary)] max-md:border-b max-md:border-(--line) dark:text-darkmode-text-dark dark:placeholder:text-darkmode-text dark:scheme-dark"
             placeholder="{{ T "search_listings_input_placeholder" | default "Neighborhood, title, or street" }}" />
           <label class="sr-only" for="price-select"
             >{{ T "price-range" | default "Price range" }}</label
           >
           <select
             id="price-select"
-            class="min-h-12 w-full min-w-0 rounded border-0 bg-transparent px-[14px] py-2.5 text-[13px] text-[#1a1c1a] outline-none focus:shadow-[inset_0_0_0_1px_var(--color-primary)] max-md:border-b max-md:border-[var(--line)] dark:text-darkmode-text-dark dark:scheme-dark">
+            class="min-h-12 w-full min-w-0 rounded border-0 bg-transparent px-3.5 py-2.5 text-[13px] text-[#1a1c1a] outline-none focus:shadow-[inset_0_0_0_1px_var(--color-primary)] max-md:border-b max-md:border-(--line) dark:text-darkmode-text-dark dark:scheme-dark">
             <option value="">
               {{ T "price-range" | default "Price range" }}
             </option>
@@ -49,7 +49,7 @@
           </select>
           <button
             id="search-button"
-            class="btn btn-primary !min-h-12 whitespace-nowrap max-md:w-full"
+            class="btn btn-primary min-h-12! whitespace-nowrap max-md:w-full"
             type="button">
             {{ T "explore" | default "Browse listings" }}
             <span aria-hidden="true">→</span>
@@ -66,7 +66,7 @@
         {{ end }}
       </div>
       <span
-        class="home-hero__caption absolute bottom-6 right-[max(32px,calc((100%_-_var(--page-width))_/_2))] z-[1] text-[10px] uppercase tracking-[0.08em] text-white/80 max-md:right-4 max-md:bottom-4 max-md:text-[8px]"
+        class="home-hero__caption absolute bottom-6 right-[max(32px,calc((100%-var(--page-width))/2))] z-1 text-[10px] uppercase tracking-[0.08em] text-white/80 max-md:right-4 max-md:bottom-4 max-md:text-[8px]"
         >{{ T "the-collection" | default "A considered collection of homes" }}</span
       >
     </section>
@@ -75,10 +75,10 @@
   {{ $featured := where (where site.RegularPages "Section" "listings") "Params.status" "for-sale" | first 3 }}
   {{ if gt (len $featured) 0 }}
     <section
-      class="section collection-section bg-body py-[88px] dark:bg-darkmode-body">
+      class="section collection-section bg-body py-22 dark:bg-darkmode-body">
       <div class="container">
         <div
-          class="section-heading mb-[30px] flex items-end justify-between gap-6 max-md:items-start">
+          class="section-heading mb-7.5 flex items-end justify-between gap-6 max-md:items-start">
           <div>
             <span class="eyebrow"
               >{{ T "the-collection" | default "The collection" }}</span
@@ -106,30 +106,30 @@
 
   {{ range $i, $feature := .Params.features }}
     <section
-      class="feature-section py-[72px] {{ if (modBool $i 2) }}
-        feature-section--muted bg-[var(--surface-low)]
+      class="feature-section py-18 {{ if (modBool $i 2) }}
+        feature-section--muted bg-(--surface-low)
       {{ end }}">
       <div
-        class="container feature-section__inner grid grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)] items-center gap-[72px] max-lg:gap-10 max-md:grid-cols-1 max-md:gap-7 {{ if not (modBool $i 2) }}
+        class="container feature-section__inner grid grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)] items-center gap-18 max-lg:gap-10 max-md:grid-cols-1 max-md:gap-7 {{ if not (modBool $i 2) }}
           feature-section__inner--reverse
         {{ end }}">
         <div
-          class="feature-section__image [&_img]:max-h-[540px] [&_img]:w-full [&_img]:rounded-lg [&_img]:object-cover {{ if not (modBool $i 2) }}
+          class="feature-section__image [&_img]:max-h-135 [&_img]:w-full [&_img]:rounded-lg [&_img]:object-cover {{ if not (modBool $i 2) }}
             order-2
           {{ end }}">
           {{ partial "image" (dict "Src" $feature.image "Alt" $feature.title "DisplayXL" "600x" "DisplayLG" "520x" "DisplayMD" "420x") }}
         </div>
-        <div class="feature-section__copy [&>p]:text-text [&_h2]:my-[10px]">
+        <div class="feature-section__copy [&>p]:text-text [&_h2]:my-2.5">
           <span class="eyebrow"
             >{{ T "why-choose-us" | default "A more considered approach" }}</span
           >
           <h2>{{ $feature.title | markdownify }}</h2>
           <p>{{ $feature.content | markdownify }}</p>
           {{ with $feature.bulletpoints }}
-            <ul class="feature-list my-[18px] grid list-none gap-2 p-0">
+            <ul class="feature-list my-4.5 grid list-none gap-2 p-0">
               {{ range . }}
                 <li class="flex gap-2.5 text-[13px] text-text">
-                  <span class="text-[var(--accent)]" aria-hidden="true">—</span
+                  <span class="text-(--accent)" aria-hidden="true">—</span
                   >{{ . | markdownify }}
                 </li>
               {{ end }}
@@ -150,10 +150,10 @@
   {{ with site.GetPage "sections/testimonial" }}
     {{ if .Params.enable }}
       <section
-        class="section testimonial-section bg-[var(--surface-low)] py-[88px]">
+        class="section testimonial-section bg-(--surface-low) py-22">
         <div class="container">
           <div
-            class="section-heading section-heading--center mx-auto mb-9 block max-w-[680px] text-center [&_p]:mx-auto [&_p]:mt-[14px] [&_p]:text-text">
+            class="section-heading section-heading--center mx-auto mb-9 block max-w-170 text-center [&_p]:mx-auto [&_p]:mt-3.5 [&_p]:text-text">
             <span class="eyebrow"
               >{{ T "testimonials" | default "Client stories" }}</span
             >
@@ -165,13 +165,13 @@
               {{ range .Params.testimonials }}
                 <div class="swiper-slide">
                   <blockquote
-                    class="testimonial-card m-0 h-full rounded-lg border border-[var(--line)] bg-[var(--surface-card)] p-7">
+                    class="testimonial-card m-0 h-full rounded-lg border border-(--line) bg-(--surface-card) p-7">
                     <span
-                      class="testimonial-card__mark font-secondary text-5xl leading-none text-[var(--accent)]"
+                      class="testimonial-card__mark font-secondary text-5xl leading-none text-(--accent)"
                       aria-hidden="true"
                       >“</span
                     >
-                    <p class="my-[10px] mb-[22px] font-secondary text-xl">
+                    <p class="my-2.5 mb-5.5 font-secondary text-xl">
                       {{ .content | markdownify }}
                     </p>
                     <footer

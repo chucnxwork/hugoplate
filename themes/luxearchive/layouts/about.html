@@ -1,14 +1,14 @@
 {{ define "main" }}
   <section
-    class="container about-hero grid grid-cols-[minmax(0,0.9fr)_minmax(340px,1.1fr)] items-center gap-[72px] pt-16 max-md:grid-cols-1 max-md:gap-7 max-md:pt-[42px]">
+    class="container about-hero grid grid-cols-[minmax(0,0.9fr)_minmax(340px,1.1fr)] items-center gap-18 pt-16 max-md:grid-cols-1 max-md:gap-7 max-md:pt-10.5">
     <div class="about-hero__copy">
       <span class="eyebrow">{{ T "about-us" | default "About us" }}</span>
       <h1
-        class="my-3 mb-6 text-[clamp(2.7rem,5vw,4.25rem)] max-md:text-[2.8rem]">
+        class="my-3 mb-6">
         {{ .Title }}
       </h1>
       <div
-        class="content max-w-[580px] text-text dark:text-darkmode-text [&_h3]:mt-7 [&_h3]:text-[22px] [&_ul]:pl-5">
+        class="content max-w-145 text-text dark:text-darkmode-text [&_h3]:mt-7 [&_h3]:text-[22px] [&_ul]:pl-5">
         {{ .Content }}
       </div>
     </div>
@@ -18,7 +18,7 @@
         <div class="about-hero__image relative max-md:row-start-1">
           <img
             src="{{ $aboutImage.RelPermalink }}"
-            class="max-h-[720px] w-full rounded-lg object-cover max-md:max-h-[470px]"
+            class="max-h-180 w-full rounded-lg object-cover max-md:max-h-117.5"
             alt="{{ $.Title }}"
             loading="eager" />
           <span

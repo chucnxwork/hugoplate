@@ -1,15 +1,15 @@
 {{ define "main" }}
-  <section class="page-intro container pt-[58px] pb-7 max-md:pt-[42px]">
+  <section class="page-intro container pt-14.5 pb-7 max-md:pt-10.5">
     <span class="eyebrow"
       >{{ T "the-collection" | default "The collection" }}</span
     >
     <div
-      class="page-intro__row flex items-end justify-between gap-6 border-b border-[var(--line)] pb-6 max-md:items-start">
+      class="page-intro__row flex items-end justify-between gap-6 border-b border-(--line) pb-6 max-md:items-start">
       <div>
-        <h1 class="my-2 mb-2.5 text-[clamp(2.4rem,5vw,3.65rem)]">
+        <h1 class="my-2 mb-2.5">
           {{ .Title | default "Curated residential portfolio" }}
         </h1>
-        <p class="max-w-[620px] m-0 text-sm text-text dark:text-darkmode-text">
+        <p class="max-w-155 m-0 text-sm text-text dark:text-darkmode-text">
           {{ .Description | default "Explore homes selected for their character, setting, and lasting value." }}
         </p>
       </div>
@@ -24,10 +24,10 @@
   <section
     class="container listings-layout grid grid-cols-[260px_minmax(0,1fr)] items-start gap-8 pt-5 max-lg:grid-cols-[230px_minmax(0,1fr)] max-lg:gap-5 max-md:grid-cols-1 max-md:gap-5 max-md:pt-2">
     <aside
-      class="filter-panel sticky top-[100px] rounded-lg border border-[var(--line)] bg-[var(--surface-low)] p-[22px] max-md:static max-md:p-[18px]"
+      class="filter-panel sticky top-25 rounded-lg border border-(--line) bg-(--surface-low) p-5.5 max-md:static max-md:p-4.5"
       aria-labelledby="filter-heading">
       <div
-        class="filter-panel__heading mb-[22px] flex items-baseline justify-between gap-3 border-b border-[var(--line)] pb-4">
+        class="filter-panel__heading mb-5.5 flex items-baseline justify-between gap-3 border-b border-(--line) pb-4">
         <h2
           class="m-0 font-primary text-sm font-bold tracking-normal"
           id="filter-heading">
@@ -41,26 +41,26 @@
         </button>
       </div>
 
-      <div class="filter-field mb-[18px]">
+      <div class="filter-field mb-4.5">
         <label
-          class="mb-[7px] block text-[11px] font-semibold text-text-dark dark:text-darkmode-text-dark"
+          class="mb-1.75 block text-[11px] font-semibold text-text-dark dark:text-darkmode-text-dark"
           for="listing-search"
           >{{ T "search-listings" | default "Search title or neighborhood" }}</label
         >
         <input
-          class="min-h-11 w-full rounded-md border border-[var(--line)] bg-body px-3 py-2.5 text-xs text-text-dark dark:bg-darkmode-body dark:text-darkmode-text-dark focus:border-primary focus:outline-2 focus:outline-primary/15"
+          class="min-h-11 w-full rounded-md border border-(--line) bg-body px-3 py-2.5 text-xs text-text-dark dark:bg-darkmode-body dark:text-darkmode-text-dark focus:border-primary focus:outline-2 focus:outline-primary/15"
           id="listing-search"
           type="search"
           placeholder="{{ T "search-listings" | default "Search title or neighborhood" }}" />
       </div>
-      <div class="filter-field mb-[18px]">
+      <div class="filter-field mb-4.5">
         <label
-          class="mb-[7px] block text-[11px] font-semibold text-text-dark dark:text-darkmode-text-dark"
+          class="mb-1.75 block text-[11px] font-semibold text-text-dark dark:text-darkmode-text-dark"
           for="listing-status"
           >{{ T "status" | default "Status" }}</label
         >
         <select
-          class="min-h-11 w-full cursor-pointer rounded-md border border-[var(--line)] bg-body px-3 py-2.5 text-xs text-text-dark dark:bg-darkmode-body dark:text-darkmode-text-dark focus:border-primary focus:outline-2 focus:outline-primary/15"
+          class="min-h-11 w-full cursor-pointer rounded-md border border-(--line) bg-body px-3 py-2.5 text-xs text-text-dark dark:bg-darkmode-body dark:text-darkmode-text-dark focus:border-primary focus:outline-2 focus:outline-primary/15"
           id="listing-status">
           <option value="">
             {{ T "any-status" | default "All statuses" }}
@@ -75,14 +75,14 @@
           <option value="sold">{{ T "sold" | default "Sold" }}</option>
         </select>
       </div>
-      <div class="filter-field mb-[18px]">
+      <div class="filter-field mb-4.5">
         <label
-          class="mb-[7px] block text-[11px] font-semibold text-text-dark dark:text-darkmode-text-dark"
+          class="mb-1.75 block text-[11px] font-semibold text-text-dark dark:text-darkmode-text-dark"
           for="listing-bedrooms"
           >{{ T "bedrooms" | default "Bedrooms" }}</label
         >
         <select
-          class="min-h-11 w-full cursor-pointer rounded-md border border-[var(--line)] bg-body px-3 py-2.5 text-xs text-text-dark dark:bg-darkmode-body dark:text-darkmode-text-dark focus:border-primary focus:outline-2 focus:outline-primary/15"
+          class="min-h-11 w-full cursor-pointer rounded-md border border-(--line) bg-body px-3 py-2.5 text-xs text-text-dark dark:bg-darkmode-body dark:text-darkmode-text-dark focus:border-primary focus:outline-2 focus:outline-primary/15"
           id="listing-bedrooms">
           <option value="">{{ T "any" | default "Any" }}</option>
           <option value="1">1+</option>
@@ -92,14 +92,14 @@
           <option value="5">5+</option>
         </select>
       </div>
-      <div class="filter-field mb-[18px]">
+      <div class="filter-field mb-4.5">
         <label
-          class="mb-[7px] block text-[11px] font-semibold text-text-dark dark:text-darkmode-text-dark"
+          class="mb-1.75 block text-[11px] font-semibold text-text-dark dark:text-darkmode-text-dark"
           for="listing-price"
           >{{ T "price-range" | default "Price range" }}</label
         >
         <select
-          class="min-h-11 w-full cursor-pointer rounded-md border border-[var(--line)] bg-body px-3 py-2.5 text-xs text-text-dark dark:bg-darkmode-body dark:text-darkmode-text-dark focus:border-primary focus:outline-2 focus:outline-primary/15"
+          class="min-h-11 w-full cursor-pointer rounded-md border border-(--line) bg-body px-3 py-2.5 text-xs text-text-dark dark:bg-darkmode-body dark:text-darkmode-text-dark focus:border-primary focus:outline-2 focus:outline-primary/15"
           id="listing-price">
           <option value="">{{ T "any" | default "Any price" }}</option>
           <option value="0-100000">$0–$100,000</option>
@@ -109,14 +109,14 @@
         </select>
       </div>
       <p
-        class="filter-panel__note mt-[22px] border-t border-[var(--line)] pt-[14px] text-[11px] text-text-light dark:text-darkmode-text-light">
+        class="filter-panel__note mt-5.5 border-t border-(--line) pt-3.5 text-[11px] text-text-light dark:text-darkmode-text-light">
         {{ T "listing-filter-note" | default "A thoughtful place to begin your search." }}
       </p>
     </aside>
 
     <div class="listings-results">
       <div
-        class="listings-results__heading mb-[14px] flex justify-between gap-3 text-[11px] text-text-light dark:text-darkmode-text-light">
+        class="listings-results__heading mb-3.5 flex justify-between gap-3 text-[11px] text-text-light dark:text-darkmode-text-light">
         <p>
           {{ T "showing" | default "Showing" }}
           <strong class="font-mono text-text-dark dark:text-darkmode-text-dark"
@@ -130,7 +130,7 @@
       </div>
       <div
         id="listings-empty"
-        class="empty-state hidden rounded-lg border border-dashed border-[var(--line)] px-5 py-12 text-center">
+        class="empty-state hidden rounded-lg border border-dashed border-(--line) px-5 py-12 text-center">
         <h2 class="mb-2 mt-0 text-2xl">
           {{ T "filter_no_results" | default "No matching properties" }}
         </h2>

@@ -1,13 +1,13 @@
 {{ define "main" }}
-  <section class="page-intro container pt-[58px] pb-7 max-md:pt-[42px]">
+  <section class="page-intro container pt-14.5 pb-7 max-md:pt-10.5">
     <span class="eyebrow">{{ T "get-in-touch" | default "Get in touch" }}</span>
     <div
-      class="page-intro__row flex items-end justify-between gap-6 border-b border-[var(--line)] pb-6 max-md:items-start">
+      class="page-intro__row flex items-end justify-between gap-6 border-b border-(--line) pb-6 max-md:items-start">
       <div>
-        <h1 class="my-2 mb-2.5 text-[clamp(2.4rem,5vw,3.65rem)]">
+        <h1 class="my-2 mb-2.5">
           {{ .Title | default "Contact our advisors" }}
         </h1>
-        <p class="max-w-[620px] m-0 text-sm text-text dark:text-darkmode-text">
+        <p class="max-w-155 m-0 text-sm text-text dark:text-darkmode-text">
           {{ .Description | default "A clear next step starts with a conversation. Tell us what you have in mind." }}
         </p>
       </div>
@@ -17,16 +17,16 @@
   <section
     class="container contact-layout grid grid-cols-[minmax(0,1.35fr)_minmax(260px,0.65fr)] items-start gap-7 pt-3 max-md:grid-cols-1">
     <div
-      class="contact-card rounded-lg border border-[var(--line)] bg-[var(--surface-card)] p-[clamp(24px,4vw,42px)]">
+      class="contact-card rounded-lg border border-(--line) bg-(--surface-card) p-[clamp(24px,4vw,42px)]">
       <span class="eyebrow"
         >{{ T "send-inquiry" | default "Send an inquiry" }}</span
       >
-      <h2 class="my-2 mb-[26px] text-[28px]">
+      <h2 class="my-2 mb-6.5 text-[28px]">
         {{ T "how-can-we-help" | default "How can we help?" }}
       </h2>
       {{ if hasPrefix site.Params.contact_form_action "https://docs.google.com/forms" }}
         <iframe
-          class="contact-form-frame min-h-[700px] w-full border-0"
+          class="contact-form-frame min-h-175 w-full border-0"
           src="{{ site.Params.contact_form_action }}"
           title="{{ T "contact-form" | default "Contact form" }}"
           loading="lazy"
@@ -34,7 +34,7 @@
         >
       {{ else }}
         <form
-          class="editorial-form grid grid-cols-2 gap-x-4 gap-y-[18px] max-md:grid-cols-1 [&_.form-field]:min-w-0 [&_.form-field--wide]:col-span-full max-md:[&_.form-field--wide]:col-span-1 [&_label]:mb-[7px] [&_label]:block [&_label]:text-[11px] [&_label]:font-semibold [&_label]:text-text-dark dark:[&_label]:text-darkmode-text-dark [&_input]:min-h-11 [&_input]:w-full [&_input]:rounded-md [&_input]:border [&_input]:border-[var(--line)] [&_input]:bg-body [&_input]:px-3 [&_input]:py-2.5 [&_input]:text-xs [&_input]:text-text-dark dark:[&_input]:bg-darkmode-body dark:[&_input]:text-darkmode-text-dark [&_select]:min-h-11 [&_select]:w-full [&_select]:cursor-pointer [&_select]:rounded-md [&_select]:border [&_select]:border-[var(--line)] [&_select]:bg-body [&_select]:px-3 [&_select]:py-2.5 [&_select]:text-xs [&_select]:text-text-dark dark:[&_select]:bg-darkmode-body dark:[&_select]:text-darkmode-text-dark [&_textarea]:min-h-[130px] [&_textarea]:w-full [&_textarea]:resize-y [&_textarea]:rounded-md [&_textarea]:border [&_textarea]:border-[var(--line)] [&_textarea]:bg-body [&_textarea]:px-3 [&_textarea]:py-2.5 [&_textarea]:text-xs [&_textarea]:text-text-dark dark:[&_textarea]:bg-darkmode-body dark:[&_textarea]:text-darkmode-text-dark [&_input:focus]:border-primary [&_select:focus]:border-primary [&_textarea:focus]:border-primary [&_input:focus]:outline-2 [&_select:focus]:outline-2 [&_textarea:focus]:outline-2 [&_input:focus]:outline-primary/15 [&_select:focus]:outline-primary/15 [&_textarea:focus]:outline-primary/15 [&_button]:justify-self-start"
+          class="editorial-form grid grid-cols-2 gap-x-4 gap-y-4.5 max-md:grid-cols-1 [&_.form-field]:min-w-0 [&_.form-field--wide]:col-span-full max-md:[&_.form-field--wide]:col-span-1 [&_label]:mb-1.75 [&_label]:block [&_label]:text-[11px] [&_label]:font-semibold [&_label]:text-text-dark dark:[&_label]:text-darkmode-text-dark [&_input]:min-h-11 [&_input]:w-full [&_input]:rounded-md [&_input]:border [&_input]:border-(--line) [&_input]:bg-body [&_input]:px-3 [&_input]:py-2.5 [&_input]:text-xs [&_input]:text-text-dark dark:[&_input]:bg-darkmode-body dark:[&_input]:text-darkmode-text-dark [&_select]:min-h-11 [&_select]:w-full [&_select]:cursor-pointer [&_select]:rounded-md [&_select]:border [&_select]:border-(--line) [&_select]:bg-body [&_select]:px-3 [&_select]:py-2.5 [&_select]:text-xs [&_select]:text-text-dark dark:[&_select]:bg-darkmode-body dark:[&_select]:text-darkmode-text-dark [&_textarea]:min-h-32.5 [&_textarea]:w-full [&_textarea]:resize-y [&_textarea]:rounded-md [&_textarea]:border [&_textarea]:border-(--line) [&_textarea]:bg-body [&_textarea]:px-3 [&_textarea]:py-2.5 [&_textarea]:text-xs [&_textarea]:text-text-dark dark:[&_textarea]:bg-darkmode-body dark:[&_textarea]:text-darkmode-text-dark [&_input:focus]:border-primary [&_select:focus]:border-primary [&_textarea:focus]:border-primary [&_input:focus]:outline-2 [&_select:focus]:outline-2 [&_textarea:focus]:outline-2 [&_input:focus]:outline-primary/15 [&_select:focus]:outline-primary/15 [&_textarea:focus]:outline-primary/15 [&_button]:justify-self-start"
           action="{{ site.Params.contact_form_action }}"
           method="POST">
           <div class="form-field">
@@ -112,7 +112,7 @@
 
     <aside class="contact-aside p-2 pl-6 max-md:p-0">
       <div
-        class="contact-aside__intro border-b border-[var(--line)] pb-[22px] [&_h2]:my-[10px] [&_h2]:text-[28px] [&_p]:text-[13px] [&_p]:text-text dark:[&_p]:text-darkmode-text">
+        class="contact-aside__intro border-b border-(--line) pb-5.5 [&_h2]:my-2.5 [&_h2]:text-[28px] [&_p]:text-[13px] [&_p]:text-text dark:[&_p]:text-darkmode-text">
         <span class="eyebrow"
           >{{ T "personal-guidance" | default "Personal guidance" }}</span
         >
@@ -125,38 +125,38 @@
       </div>
       {{ with site.Params.contact_details }}
         <div
-          class="contact-detail flex flex-col gap-1 border-b border-[var(--line)] py-[18px]">
+          class="contact-detail flex flex-col gap-1 border-b border-(--line) py-4.5">
           <span
             class="text-[10px] uppercase tracking-[0.08em] text-text-light dark:text-darkmode-text-light"
             >{{ T "email" | default "Email" }}</span
           >
           <a
-            class="[overflow-wrap:anywhere] text-[13px] font-semibold text-text-dark no-underline dark:text-darkmode-text-dark"
+            class="wrap-anywhere text-[13px] font-semibold text-text-dark no-underline dark:text-darkmode-text-dark"
             href="mailto:{{ .email }}"
             >{{ .email }}</a
           >
         </div>
         <div
-          class="contact-detail flex flex-col gap-1 border-b border-[var(--line)] py-[18px]">
+          class="contact-detail flex flex-col gap-1 border-b border-(--line) py-4.5">
           <span
             class="text-[10px] uppercase tracking-[0.08em] text-text-light dark:text-darkmode-text-light"
             >{{ T "phone" | default "Phone" }}</span
           >
           <a
-            class="[overflow-wrap:anywhere] text-[13px] font-semibold text-text-dark no-underline dark:text-darkmode-text-dark"
+            class="wrap-anywhere text-[13px] font-semibold text-text-dark no-underline dark:text-darkmode-text-dark"
             href="tel:{{ .phone }}"
             >{{ .phone }}</a
           >
         </div>
         {{ with .linkedin }}
           <div
-            class="contact-detail flex flex-col gap-1 border-b border-[var(--line)] py-[18px]">
+            class="contact-detail flex flex-col gap-1 border-b border-(--line) py-4.5">
             <span
               class="text-[10px] uppercase tracking-[0.08em] text-text-light dark:text-darkmode-text-light"
               >LinkedIn</span
             >
             <a
-              class="[overflow-wrap:anywhere] text-[13px] font-semibold text-text-dark no-underline dark:text-darkmode-text-dark"
+              class="wrap-anywhere text-[13px] font-semibold text-text-dark no-underline dark:text-darkmode-text-dark"
               href="{{ . }}"
               target="_blank"
               rel="noopener"
@@ -177,7 +177,7 @@
     {{ end }}
     {{ with resources.Get $map.map_marker }}{{ .Publish }}{{ end }}
     <div
-      class="contact-map container mt-12 h-[340px] rounded-lg border border-[var(--line)]"
+      class="contact-map container mt-12 h-85 rounded-lg border border-(--line)"
       id="map"
       data-latitude="{{ $map.map_latitude }}"
       data-longitude="{{ $map.map_longitude }}"

@@ -1,15 +1,15 @@
 {{ define "main" }}
-  <section class="page-intro container pt-[58px] pb-7 max-md:pt-[42px]">
+  <section class="page-intro container pt-14.5 pb-7 max-md:pt-10.5">
     <span class="eyebrow"
       >{{ T "journal" | default "Notes from the neighborhood" }}</span
     >
     <div
-      class="page-intro__row flex items-end justify-between gap-6 border-b border-[var(--line)] pb-6 max-md:items-start">
+      class="page-intro__row flex items-end justify-between gap-6 border-b border-(--line) pb-6 max-md:items-start">
       <div>
         <h1 class="my-2 mb-2.5 text-[clamp(2.4rem,5vw,3.65rem)]">
           {{ .Title | default "Market journal" }}
         </h1>
-        <p class="max-w-[620px] m-0 text-sm text-text dark:text-darkmode-text">
+        <p class="max-w-155 m-0 text-sm text-text dark:text-darkmode-text">
           {{ .Description | default "A considered perspective on homes, architecture, and the places around them." }}
         </p>
       </div>
@@ -19,13 +19,13 @@
         class="journal-categories flex flex-wrap gap-2 pt-5"
         aria-label="{{ T "categories" | default "Categories" }}">
         <a
-          class="journal-categories__item is-active rounded-full border border-[var(--line)] px-3 py-[7px] text-[11px] text-text no-underline hover:border-primary hover:bg-primary hover:text-white [&.is-active]:border-primary [&.is-active]:bg-primary [&.is-active]:text-white dark:text-darkmode-text dark:hover:border-darkmode-primary dark:hover:bg-darkmode-primary dark:hover:text-[#0e3727] dark:[&.is-active]:border-darkmode-primary dark:[&.is-active]:bg-darkmode-primary dark:[&.is-active]:text-[#0e3727]"
+          class="journal-categories__item is-active rounded-full border border-(--line) px-3 py-1.75 text-[11px] text-text no-underline hover:border-primary hover:bg-primary hover:text-white [&.is-active]:border-primary [&.is-active]:bg-primary [&.is-active]:text-white dark:text-darkmode-text dark:hover:border-darkmode-primary dark:hover:bg-darkmode-primary dark:hover:text-[#0e3727] dark:[&.is-active]:border-darkmode-primary dark:[&.is-active]:bg-darkmode-primary dark:[&.is-active]:text-[#0e3727]"
           href="{{ "blog/" | relLangURL }}"
           >{{ T "all" | default "All" }}</a
         >
         {{ range $name, $pages := . }}
           <a
-            class="journal-categories__item rounded-full border border-[var(--line)] px-3 py-[7px] text-[11px] text-text no-underline hover:border-primary hover:bg-primary hover:text-white [&.is-active]:border-primary [&.is-active]:bg-primary [&.is-active]:text-white dark:text-darkmode-text dark:hover:border-darkmode-primary dark:hover:bg-darkmode-primary dark:hover:text-[#0e3727] dark:[&.is-active]:border-darkmode-primary dark:[&.is-active]:bg-darkmode-primary dark:[&.is-active]:text-[#0e3727]"
+            class="journal-categories__item rounded-full border border-(--line) px-3 py-1.75 text-[11px] text-text no-underline hover:border-primary hover:bg-primary hover:text-white [&.is-active]:border-primary [&.is-active]:bg-primary [&.is-active]:text-white dark:text-darkmode-text dark:hover:border-darkmode-primary dark:hover:bg-darkmode-primary dark:hover:text-[#0e3727] dark:[&.is-active]:border-darkmode-primary dark:[&.is-active]:bg-darkmode-primary dark:[&.is-active]:text-[#0e3727]"
             href="{{ printf "categories/%s/" ($name | urlize) | relLangURL }}"
             >{{ $name | humanize }}</a
           >
@@ -34,14 +34,14 @@
     {{ end }}
   </section>
 
-  <section class="container journal-content pt-[18px]">
+  <section class="container journal-content pt-4.5">
     {{ $paginator := .Paginate (.RegularPages.ByDate.Reverse) }}
     {{ if gt (len $paginator.Pages) 0 }}
       {{ $featured := index $paginator.Pages 0 }}
       <article
-        class="journal-feature grid grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] overflow-hidden rounded-lg border border-[var(--line)] bg-[var(--surface-card)] max-md:grid-cols-1">
+        class="journal-feature grid grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] overflow-hidden rounded-lg border border-(--line) bg-(--surface-card) max-md:grid-cols-1">
         <a
-          class="journal-feature__image block min-h-[380px] bg-[var(--surface-low)] max-md:min-h-[250px] max-md:max-h-[330px] [&_img]:h-full [&_img]:min-h-[380px] [&_img]:w-full [&_img]:object-cover max-md:[&_img]:min-h-[250px] max-md:[&_img]:max-h-[330px]"
+          class="journal-feature__image block min-h-95 bg-(--surface-low) max-md:min-h-62.5 max-md:max-h-82.5 [&_img]:h-full [&_img]:min-h-95 [&_img]:w-full [&_img]:object-cover max-md:[&_img]:min-h-62.5 max-md:[&_img]:max-h-82.5"
           href="{{ $featured.RelPermalink }}">
           {{ with $featured.Params.image }}
             {{ partial "image" (dict "Src" . "Context" $featured "Alt" $featured.Title "Class" "") }}
@@ -86,7 +86,7 @@
       {{ partial "components/pagination.html" . }}
     {{ else }}
       <div
-        class="empty-state rounded-lg border border-dashed border-[var(--line)] px-5 py-12 text-center">
+        class="empty-state rounded-lg border border-dashed border-(--line) px-5 py-12 text-center">
         <h2 class="mb-2 mt-0 text-2xl">
           {{ T "no-posts" | default "New stories are on the way." }}
         </h2>
